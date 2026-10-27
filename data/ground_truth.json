@@ -1,0 +1,66 @@
+{
+  "gmail:c9144bf8288e0d39": {
+    "label": "new_request",
+    "lead": "L01"
+  },
+  "gmail:1a7ced09afb0d08c": {
+    "label": "not_a_lead",
+    "lead": null
+  },
+  "gmail:87f9628394996a24": {
+    "label": "reschedule",
+    "lead": "L04"
+  },
+  "gmail:4f84ae29e7ee0d49": {
+    "label": "new_request",
+    "lead": "L14"
+  },
+  "gmail:7a62d868cd2670ed": {
+    "label": "not_a_lead",
+    "lead": null
+  },
+  "outlook:AAMkAGI2NzVmOTcxMjM1NzQzOWJjNjFhZmNhZTc4YWVjMDY2=": {
+    "label": "new_request",
+    "lead": "L20"
+  },
+  "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxODJkMThkM2QxNTY5NWJhY2I4NTFlMWZh": {
+    "label": "not_a_lead",
+    "lead": null
+  },
+  "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxZjNiOWQyMzMyODVhMmIyNGMxMzVlZjlk": {
+    "label": "new_request",
+    "lead": "L08"
+  },
+  "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxMTUxZWE4MGQ0MWE3YTBkMjJjNDA3NTNl": {
+    "label": "new_request",
+    "lead": "L13"
+  },
+  "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxZDljOTk2NDBkOTRkNThiNTYwYmE0M2Iw": {
+    "label": "cancellation",
+    "lead": "L08"
+  },
+  "messenger:m_AkgzxzeNqoW9VffpuXZlAh4BrZc": {
+    "label": "not_a_lead",
+    "lead": null
+  },
+  "whatsapp:wamid.HBgL14165550101OWU0ZJE5YTUWMMRLOGQ4MZQ2": {
+    "label": "not_a_lead",
+    "lead": null
+  },
+  "whatsapp:wamid.HBgL14165550177NTCZOTZIMZK1OGI2OTGZOTNL": {
+    "label": "new_request",
+    "lead": "L12"
+  },
+  "whatsapp:wamid.HBgL16475550123NDY3ODY0ZMNHNDAYOGJLMWNH": {
+    "label": "new_request",
+    "lead": "L07"
+  },
+  "discord:1564292520345640514": {
+    "label": "not_a_lead",
+    "lead": null
+  },
+  "discord:1564311394713663134": {
+    "label": "new_request",
+    "lead": "L22"
+  }
+}

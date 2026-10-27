@@ -1,0 +1,204 @@
+{
+  "places": [
+    {
+      "id": "home",
+      "name": "Home (Leslieville)",
+      "short": "home",
+      "prep": "at",
+      "kind": "home",
+      "location": {
+        "lat": 43.6652,
+        "lng": -79.3328
+      },
+      "aliases": []
+    },
+    {
+      "id": "ridecycle",
+      "name": "RideCycle, Liberty Village",
+      "short": "RideCycle",
+      "prep": "at",
+      "kind": "gym",
+      "location": {
+        "lat": 43.6385,
+        "lng": -79.42
+      },
+      "aliases": [
+        "ridecycle"
+      ]
+    },
+    {
+      "id": "maya_home",
+      "name": "the Annex",
+      "short": "Maya's",
+      "prep": "at",
+      "kind": "home",
+      "location": {
+        "lat": 43.67,
+        "lng": -79.404
+      },
+      "aliases": []
+    },
+    {
+      "id": "dentist",
+      "name": "Maple Grove Dental, King St",
+      "short": "Maple Grove Dental",
+      "prep": "at",
+      "kind": "office",
+      "location": {
+        "lat": 43.645,
+        "lng": -79.395
+      },
+      "aliases": [
+        "maple grove"
+      ]
+    },
+    {
+      "id": "cherry_beach",
+      "name": "Cherry Beach",
+      "short": "Cherry Beach",
+      "prep": "at",
+      "kind": "outdoor",
+      "location": {
+        "lat": 43.637,
+        "lng": -79.344
+      },
+      "aliases": [
+        "cherry beach"
+      ]
+    },
+    {
+      "id": "theo_home",
+      "name": "Roncesvalles",
+      "short": "Theo's",
+      "prep": "at",
+      "kind": "home",
+      "location": {
+        "lat": 43.648,
+        "lng": -79.449
+      },
+      "aliases": []
+    },
+    {
+      "id": "vet",
+      "name": "Paws & Whiskers, Danforth",
+      "short": "Paws & Whiskers",
+      "prep": "at",
+      "kind": "office",
+      "location": {
+        "lat": 43.678,
+        "lng": -79.348
+      },
+      "aliases": [
+        "paws & whiskers"
+      ]
+    },
+    {
+      "id": "cafe_lumen",
+      "name": "Cafe Lumen, King West",
+      "short": "Cafe Lumen",
+      "prep": "at",
+      "kind": "restaurant",
+      "location": {
+        "lat": 43.644,
+        "lng": -79.401
+      },
+      "aliases": [
+        "cafe lumen"
+      ]
+    },
+    {
+      "id": "mom_dad",
+      "name": "Mississauga",
+      "short": "Mom & Dad's",
+      "prep": "at",
+      "kind": "home",
+      "location": {
+        "lat": 43.589,
+        "lng": -79.6441
+      },
+      "aliases": []
+    },
+    {
+      "id": "thai",
+      "name": "Khao Thai, Ossington",
+      "short": "Khao Thai",
+      "prep": "at",
+      "kind": "restaurant",
+      "location": {
+        "lat": 43.648,
+        "lng": -79.42
+      },
+      "aliases": [
+        "khao thai"
+      ]
+    },
+    {
+      "id": "boulderhaus",
+      "name": "Boulderhaus, the Junction",
+      "short": "Boulderhaus",
+      "prep": "at",
+      "kind": "gym",
+      "location": {
+        "lat": 43.665,
+        "lng": -79.465
+      },
+      "aliases": [
+        "boulderhaus"
+      ]
+    },
+    {
+      "id": "dmitri_home",
+      "name": "the Junction",
+      "short": "Dmitri's",
+      "prep": "at",
+      "kind": "home",
+      "location": {
+        "lat": 43.6655,
+        "lng": -79.47
+      },
+      "aliases": []
+    },
+    {
+      "id": "school",
+      "name": "Northside Elementary",
+      "short": "Northside Elementary",
+      "prep": "at",
+      "kind": "office",
+      "location": {
+        "lat": 43.669,
+        "lng": -79.336
+      },
+      "aliases": [
+        "northside"
+      ]
+    },
+    {
+      "id": "fade_factory",
+      "name": "Fade Factory, Dundas West",
+      "short": "Fade Factory",
+      "prep": "at",
+      "kind": "office",
+      "location": {
+        "lat": 43.651,
+        "lng": -79.43
+      },
+      "aliases": [
+        "fade factory"
+      ]
+    },
+    {
+      "id": "danforth",
+      "name": "the Danforth",
+      "short": "the Danforth",
+      "prep": "on",
+      "kind": "area",
+      "location": {
+        "lat": 43.679,
+        "lng": -79.345
+      },
+      "aliases": [
+        "danforth"
+      ]
+    }
+  ]
+}

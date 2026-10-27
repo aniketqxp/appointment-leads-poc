@@ -1,0 +1,436 @@
+[
+  {
+    "id": "c9144bf8288e0d39",
+    "threadId": "1780674c5e3e9aeb",
+    "labelIds": [
+      "INBOX",
+      "UNREAD",
+      "CATEGORY_PERSONAL",
+      "IMPORTANT"
+    ],
+    "snippet": "I got the job!! Let me take you out to celebrate. Wednesday at 7:30 at Khao Thai?",
+    "historyId": "808864",
+    "internalDate": "1792847520000",
+    "sizeEstimate": 1962,
+    "payload": {
+      "partId": "",
+      "mimeType": "multipart/alternative",
+      "filename": "",
+      "headers": [
+        {
+          "name": "Delivered-To",
+          "value": "aniket@example.com"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Date",
+          "value": "Sat, 24 Oct 2026 09:12:00 -0400"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<72ee6aff2bd9b74e45fee3af@mail.example.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "Celebration!"
+        },
+        {
+          "name": "From",
+          "value": "\"Harriet Quill\" <harriet.quill@example.com>"
+        },
+        {
+          "name": "To",
+          "value": "Aniket <aniket@example.com>"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/alternative; boundary=\"000000000000a1b2c3\""
+        }
+      ],
+      "body": {
+        "size": 0
+      },
+      "parts": [
+        {
+          "partId": "0",
+          "mimeType": "text/plain",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 81,
+            "data": "SSBnb3QgdGhlIGpvYiEhIExldCBtZSB0YWtlIHlvdSBvdXQgdG8gY2VsZWJyYXRlLiBXZWRuZXNkYXkgYXQgNzozMCBhdCBLaGFvIFRoYWk_"
+          }
+        },
+        {
+          "partId": "1",
+          "mimeType": "text/html",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 102,
+            "data": "PGRpdiBkaXI9Imx0ciI-SSBnb3QgdGhlIGpvYiEhIExldCBtZSB0YWtlIHlvdSBvdXQgdG8gY2VsZWJyYXRlLiBXZWRuZXNkYXkgYXQgNzozMCBhdCBLaGFvIFRoYWk_PC9kaXY-"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "1a7ced09afb0d08c",
+    "threadId": "da426eb1940b8ed4",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_UPDATES"
+    ],
+    "snippet": "Your receipt for Monday's 7 PM class.",
+    "historyId": "824158",
+    "internalDate": "1792940400000",
+    "sizeEstimate": 1874,
+    "payload": {
+      "partId": "",
+      "mimeType": "multipart/alternative",
+      "filename": "",
+      "headers": [
+        {
+          "name": "Delivered-To",
+          "value": "aniket@example.com"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Date",
+          "value": "Sun, 25 Oct 2026 11:00:00 -0400"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<4efddcb5fd3cc498b8277950@mail.example.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "Your RideCycle receipt"
+        },
+        {
+          "name": "From",
+          "value": "\"RideCycle\" <receipts@ridecycle.example.com>"
+        },
+        {
+          "name": "To",
+          "value": "Aniket <aniket@example.com>"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/alternative; boundary=\"000000000000a1b2c3\""
+        }
+      ],
+      "body": {
+        "size": 0
+      },
+      "parts": [
+        {
+          "partId": "0",
+          "mimeType": "text/plain",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 37,
+            "data": "WW91ciByZWNlaXB0IGZvciBNb25kYXkncyA3IFBNIGNsYXNzLg"
+          }
+        },
+        {
+          "partId": "1",
+          "mimeType": "text/html",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 58,
+            "data": "PGRpdiBkaXI9Imx0ciI-WW91ciByZWNlaXB0IGZvciBNb25kYXkncyA3IFBNIGNsYXNzLjwvZGl2Pg"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "87f9628394996a24",
+    "threadId": "e03f3a3d300a39d2",
+    "labelIds": [
+      "INBOX",
+      "UNREAD",
+      "CATEGORY_UPDATES"
+    ],
+    "snippet": "Hi Aniket, Dr. Lam is out Wednesday morning. Could we move your cleaning to Tuesday, October 27 at 4:00 PM? Reply to confirm.",
+    "historyId": "861141",
+    "internalDate": "1793016300000",
+    "sizeEstimate": 2050,
+    "payload": {
+      "partId": "",
+      "mimeType": "multipart/alternative",
+      "filename": "",
+      "headers": [
+        {
+          "name": "Delivered-To",
+          "value": "aniket@example.com"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Date",
+          "value": "Mon, 26 Oct 2026 08:05:00 -0400"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<d9c1eca9d2e11ea5bfba4b03@mail.example.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "Change to your appointment"
+        },
+        {
+          "name": "From",
+          "value": "\"Maple Grove Dental\" <appointments@maplegrove-dental.example.com>"
+        },
+        {
+          "name": "To",
+          "value": "Aniket <aniket@example.com>"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/alternative; boundary=\"000000000000a1b2c3\""
+        }
+      ],
+      "body": {
+        "size": 0
+      },
+      "parts": [
+        {
+          "partId": "0",
+          "mimeType": "text/plain",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 125,
+            "data": "SGkgQW5pa2V0LCBEci4gTGFtIGlzIG91dCBXZWRuZXNkYXkgbW9ybmluZy4gQ291bGQgd2UgbW92ZSB5b3VyIGNsZWFuaW5nIHRvIFR1ZXNkYXksIE9jdG9iZXIgMjcgYXQgNDowMCBQTT8gUmVwbHkgdG8gY29uZmlybS4"
+          }
+        },
+        {
+          "partId": "1",
+          "mimeType": "text/html",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 146,
+            "data": "PGRpdiBkaXI9Imx0ciI-SGkgQW5pa2V0LCBEci4gTGFtIGlzIG91dCBXZWRuZXNkYXkgbW9ybmluZy4gQ291bGQgd2UgbW92ZSB5b3VyIGNsZWFuaW5nIHRvIFR1ZXNkYXksIE9jdG9iZXIgMjcgYXQgNDowMCBQTT8gUmVwbHkgdG8gY29uZmlybS48L2Rpdj4"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "4f84ae29e7ee0d49",
+    "threadId": "01c1398fa6ac7257",
+    "labelIds": [
+      "INBOX",
+      "UNREAD",
+      "CATEGORY_PERSONAL"
+    ],
+    "snippet": "Hello! Would Thursday, October 29 at 3:30 PM work for Leo's parent-teacher interview?",
+    "historyId": "850472",
+    "internalDate": "1793021400000",
+    "sizeEstimate": 1970,
+    "payload": {
+      "partId": "",
+      "mimeType": "multipart/alternative",
+      "filename": "",
+      "headers": [
+        {
+          "name": "Delivered-To",
+          "value": "aniket@example.com"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Date",
+          "value": "Mon, 26 Oct 2026 09:30:00 -0400"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<d61992095dd64b3c2a700283@mail.example.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "Parent-teacher interview"
+        },
+        {
+          "name": "From",
+          "value": "\"Talia Brennan\" <talia.brennan@northside-school.example.com>"
+        },
+        {
+          "name": "To",
+          "value": "Aniket <aniket@example.com>"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/alternative; boundary=\"000000000000a1b2c3\""
+        }
+      ],
+      "body": {
+        "size": 0
+      },
+      "parts": [
+        {
+          "partId": "0",
+          "mimeType": "text/plain",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 85,
+            "data": "SGVsbG8hIFdvdWxkIFRodXJzZGF5LCBPY3RvYmVyIDI5IGF0IDM6MzAgUE0gd29yayBmb3IgTGVvJ3MgcGFyZW50LXRlYWNoZXIgaW50ZXJ2aWV3Pw"
+          }
+        },
+        {
+          "partId": "1",
+          "mimeType": "text/html",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 106,
+            "data": "PGRpdiBkaXI9Imx0ciI-SGVsbG8hIFdvdWxkIFRodXJzZGF5LCBPY3RvYmVyIDI5IGF0IDM6MzAgUE0gd29yayBmb3IgTGVvJ3MgcGFyZW50LXRlYWNoZXIgaW50ZXJ2aWV3PzwvZGl2Pg"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "7a62d868cd2670ed",
+    "threadId": "349b6fc05e13dbe4",
+    "labelIds": [
+      "INBOX",
+      "CATEGORY_UPDATES"
+    ],
+    "snippet": "Your package has shipped.",
+    "historyId": "834727",
+    "internalDate": "1793048400000",
+    "sizeEstimate": 1850,
+    "payload": {
+      "partId": "",
+      "mimeType": "multipart/alternative",
+      "filename": "",
+      "headers": [
+        {
+          "name": "Delivered-To",
+          "value": "aniket@example.com"
+        },
+        {
+          "name": "MIME-Version",
+          "value": "1.0"
+        },
+        {
+          "name": "Date",
+          "value": "Mon, 26 Oct 2026 17:00:00 -0400"
+        },
+        {
+          "name": "Message-ID",
+          "value": "<3f119ae4e74f6f6a8204bdde@mail.example.com>"
+        },
+        {
+          "name": "Subject",
+          "value": "Your package has shipped"
+        },
+        {
+          "name": "From",
+          "value": "\"Parcel Express\" <tracking@parcel-express.example.com>"
+        },
+        {
+          "name": "To",
+          "value": "Aniket <aniket@example.com>"
+        },
+        {
+          "name": "Content-Type",
+          "value": "multipart/alternative; boundary=\"000000000000a1b2c3\""
+        }
+      ],
+      "body": {
+        "size": 0
+      },
+      "parts": [
+        {
+          "partId": "0",
+          "mimeType": "text/plain",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/plain; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 25,
+            "data": "WW91ciBwYWNrYWdlIGhhcyBzaGlwcGVkLg"
+          }
+        },
+        {
+          "partId": "1",
+          "mimeType": "text/html",
+          "filename": "",
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/html; charset=\"UTF-8\""
+            }
+          ],
+          "body": {
+            "size": 46,
+            "data": "PGRpdiBkaXI9Imx0ciI-WW91ciBwYWNrYWdlIGhhcyBzaGlwcGVkLjwvZGl2Pg"
+          }
+        }
+      ]
+    }
+  }
+]

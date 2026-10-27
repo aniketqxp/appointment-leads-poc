@@ -1,0 +1,119 @@
+{
+  "contacts": [
+    {
+      "name": "Harriet Quill",
+      "short": "Harriet",
+      "pronoun": "her",
+      "role": null,
+      "place": null,
+      "handles": [
+        "harriet.quill@example.com",
+        "+14165550199"
+      ]
+    },
+    {
+      "name": "Luna Marchetti",
+      "short": "Luna",
+      "pronoun": "her",
+      "role": null,
+      "place": null,
+      "handles": []
+    },
+    {
+      "name": "Dmitri Vasko",
+      "short": "Dmitri",
+      "pronoun": "his",
+      "role": null,
+      "place": "dmitri_home",
+      "handles": []
+    },
+    {
+      "name": "Benedikt Sorell",
+      "short": "Ben",
+      "pronoun": "his",
+      "role": null,
+      "place": null,
+      "handles": [
+        "b.sorell@example.com"
+      ]
+    },
+    {
+      "name": "Maple Grove Dental",
+      "short": "Maple Grove Dental",
+      "pronoun": "their",
+      "role": "dentist",
+      "place": "dentist",
+      "handles": [
+        "appointments@maplegrove-dental.example.com"
+      ]
+    },
+    {
+      "name": "Talia Brennan",
+      "short": "Ms. Brennan",
+      "pronoun": "her",
+      "role": "Leo's teacher",
+      "place": "school",
+      "handles": [
+        "talia.brennan@northside-school.example.com"
+      ]
+    },
+    {
+      "name": "Juno Park",
+      "short": "Juno",
+      "pronoun": "her",
+      "role": null,
+      "place": null,
+      "handles": [
+        "910000000000000015"
+      ]
+    },
+    {
+      "name": "Felix Dunmore",
+      "short": "Felix",
+      "pronoun": "his",
+      "role": "barber",
+      "place": "fade_factory",
+      "handles": [
+        "+14165550177"
+      ]
+    },
+    {
+      "name": "Nadia Ferreira",
+      "short": "Nadia",
+      "pronoun": "her",
+      "role": null,
+      "place": null,
+      "handles": [
+        "+16475550123"
+      ]
+    },
+    {
+      "name": "Mom",
+      "short": "Mom",
+      "pronoun": "her",
+      "role": null,
+      "place": "mom_dad",
+      "handles": [
+        "+14165550101"
+      ]
+    },
+    {
+      "name": "Theo Marsh",
+      "short": "Theo",
+      "pronoun": "his",
+      "role": null,
+      "place": "theo_home",
+      "handles": []
+    },
+    {
+      "name": "Maya Lindgren",
+      "short": "Maya",
+      "pronoun": "her",
+      "role": null,
+      "place": "maya_home",
+      "handles": [
+        "+14165550188"
+      ]
+    }
+  ]
+}

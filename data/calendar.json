@@ -1,0 +1,175 @@
+{
+  "kind": "calendar#events",
+  "summary": "Aniket - personal (synthetic)",
+  "timeZone": "America/Toronto",
+  "items": [
+    {
+      "id": "evt-spin",
+      "status": "confirmed",
+      "summary": "Spin class",
+      "location": "RideCycle, Liberty Village",
+      "start": {
+        "dateTime": "2026-10-26T19:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-10-26T20:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "ridecycle",
+          "short": "spin",
+          "emoji": "🚴"
+        }
+      }
+    },
+    {
+      "id": "evt-bookclub",
+      "status": "confirmed",
+      "summary": "Book club at Maya's",
+      "location": "the Annex",
+      "start": {
+        "dateTime": "2026-10-27T18:30:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-10-27T20:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "maya_home",
+          "short": "book club",
+          "emoji": "📚"
+        }
+      }
+    },
+    {
+      "id": "evt-dental",
+      "status": "confirmed",
+      "summary": "Dental cleaning",
+      "location": "Maple Grove Dental, King St",
+      "start": {
+        "dateTime": "2026-10-28T09:30:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-10-28T10:30:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "dentist",
+          "short": "your cleaning",
+          "emoji": "🦷"
+        }
+      }
+    },
+    {
+      "id": "evt-soccer",
+      "status": "confirmed",
+      "summary": "Soccer league game",
+      "location": "Cherry Beach",
+      "start": {
+        "dateTime": "2026-10-29T17:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-10-29T18:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "cherry_beach",
+          "short": "soccer",
+          "emoji": "⚽"
+        }
+      }
+    },
+    {
+      "id": "evt-halloween",
+      "status": "confirmed",
+      "summary": "Halloween party at Theo's",
+      "location": "Roncesvalles",
+      "start": {
+        "dateTime": "2026-10-30T19:30:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-10-30T23:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "theo_home",
+          "short": "Theo's party",
+          "emoji": "🎃"
+        }
+      }
+    },
+    {
+      "id": "evt-vet",
+      "status": "confirmed",
+      "summary": "Biscuit's vet checkup",
+      "location": "Paws & Whiskers, Danforth",
+      "start": {
+        "dateTime": "2026-10-31T10:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-10-31T11:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "vet",
+          "short": "the vet",
+          "emoji": "🐶"
+        }
+      }
+    },
+    {
+      "id": "evt-priya",
+      "status": "confirmed",
+      "summary": "Lunch with Priya",
+      "location": "Cafe Lumen, King West",
+      "start": {
+        "dateTime": "2026-10-31T12:30:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-10-31T14:00:00-04:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "cafe_lumen",
+          "short": "lunch",
+          "emoji": "🥗"
+        }
+      }
+    },
+    {
+      "id": "evt-brunch",
+      "status": "confirmed",
+      "summary": "Brunch with Mom & Dad",
+      "location": "Mississauga",
+      "start": {
+        "dateTime": "2026-11-01T11:00:00-05:00",
+        "timeZone": "America/Toronto"
+      },
+      "end": {
+        "dateTime": "2026-11-01T13:00:00-05:00",
+        "timeZone": "America/Toronto"
+      },
+      "extendedProperties": {
+        "private": {
+          "placeId": "mom_dad",
+          "short": "brunch",
+          "emoji": "🥞"
+        }
+      }
+    }
+  ]
+}

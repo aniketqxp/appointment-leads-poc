@@ -1,0 +1,50 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('aniket.personal%40outlook.example.com')/messages",
+  "value": [
+    {
+      "@odata.etag": "W/\"CQAAABYAAADc9b3af1d329e\"",
+      "id": "AAMkAGI2NzVmOTcxMjM1NzQzOWJjNjFhZmNhZTc4YWVjMDY2=",
+      "createdDateTime": "2026-10-25T19:15:00Z",
+      "lastModifiedDateTime": "2026-10-25T19:15:00Z",
+      "receivedDateTime": "2026-10-25T19:15:00Z",
+      "sentDateTime": "2026-10-25T19:15:00Z",
+      "hasAttachments": false,
+      "internetMessageId": "<73a24bbc71acecc05195@example.com>",
+      "subject": "Long time!",
+      "bodyPreview": "Long time! Coffee or a walk sometime next week?",
+      "importance": "normal",
+      "conversationId": "AAQkAGI2MGIyOGRmNTJjZjc3Y2Y2ODFlNTExNDEy=",
+      "isRead": false,
+      "isDraft": false,
+      "inferenceClassification": "focused",
+      "body": {
+        "contentType": "html",
+        "content": "<html><body><p>Long time! Coffee or a walk sometime next week?</p></body></html>"
+      },
+      "sender": {
+        "emailAddress": {
+          "name": "Benedikt Sorell",
+          "address": "b.sorell@example.com"
+        }
+      },
+      "from": {
+        "emailAddress": {
+          "name": "Benedikt Sorell",
+          "address": "b.sorell@example.com"
+        }
+      },
+      "toRecipients": [
+        {
+          "emailAddress": {
+            "name": "Aniket",
+            "address": "aniket.personal@outlook.example.com"
+          }
+        }
+      ],
+      "ccRecipients": [],
+      "flag": {
+        "flagStatus": "notFlagged"
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "decisions": [
+    {
+      "date": "2026-08-08",
+      "person": "Harriet Quill",
+      "activity": "dinner",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-09-05",
+      "person": "Harriet Quill",
+      "activity": "drinks",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-10-03",
+      "person": "Harriet Quill",
+      "activity": "dinner",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-08-15",
+      "person": "Luna Marchetti",
+      "activity": "climbing",
+      "decision": "cancelled_by_them"
+    },
+    {
+      "date": "2026-09-12",
+      "person": "Luna Marchetti",
+      "activity": "climbing",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-10-10",
+      "person": "Luna Marchetti",
+      "activity": "climbing",
+      "decision": "cancelled_by_them"
+    },
+    {
+      "date": "2026-09-15",
+      "person": "Dmitri Vasko",
+      "activity": "game night",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-10-08",
+      "person": "Dmitri Vasko",
+      "activity": "game night",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-09-14",
+      "person": "Benedikt Sorell",
+      "activity": "catch-up",
+      "decision": "no"
+    },
+    {
+      "date": "2026-02-11",
+      "person": "Maple Grove Dental",
+      "activity": "dental cleaning",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-09-26",
+      "person": "Felix Dunmore",
+      "activity": "haircut",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-08-29",
+      "person": "Felix Dunmore",
+      "activity": "haircut",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-10-13",
+      "person": "Nadia Ferreira",
+      "activity": "drinks",
+      "decision": "yes"
+    },
+    {
+      "date": "2026-10-19",
+      "person": "Nadia Ferreira",
+      "activity": "drinks",
+      "decision": "no"
+    },
+    {
+      "date": "2026-10-17",
+      "person": "Juno Park",
+      "activity": "pub trivia",
+      "decision": "yes"
+    }
+  ]
+}

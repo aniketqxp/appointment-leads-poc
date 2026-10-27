@@ -1,0 +1,89 @@
+"""Small, explicit date and time parser for casual messages.
+
+Convention: a weekday name points at the planning week. Messages sent on a weekend
+talk about the coming Monday-to-Sunday week (so 'sunday' sent on a Saturday means the
+Sunday after next Monday); weekday messages talk about the current week.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
+from typing import Optional
+
+WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+
+RE_WEEKDAY = re.compile(r"\b(mon|tue|wed|thu|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?\b", re.I)
+RE_MONTHDAY = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2})\b", re.I)
+RE_TODAY = re.compile(r"\b(tonight|today|this evening)\b", re.I)
+RE_VAGUE = re.compile(r"\b(sometime next week|next week|sometime soon)\b", re.I)
+RE_TIME = re.compile(
+    r"\b(\d{1,2}):(\d{2})\s*(am|pm)?|\b(\d{1,2})\s*(am|pm)\b|\b(?:at|around)\s+(\d{1,2})\b(?![:\d])", re.I)
+RE_PART = re.compile(r"\b(morning|afternoon|evening)\b", re.I)
+
+
+@dataclass
+class When:
+    day: Optional[date]
+    hour: Optional[float]          # 19.5 = 7:30 PM
+    vague: Optional[str] = None    # e.g. "sometime next week" when there is no day
+
+
+def planning_day(weekday: int, sent: date) -> date:
+    monday = sent - timedelta(days=sent.weekday())
+    if sent.weekday() >= 5:
+        monday += timedelta(days=7)
+    d = monday + timedelta(days=weekday)
+    return d if d >= sent else d + timedelta(days=7)
+
+
+def _times(text: str) -> list[tuple[int, float]]:
+    out = []
+    for m in RE_TIME.finditer(text):
+        if m.group(1):
+            hh, mm, mer = int(m.group(1)), int(m.group(2)), m.group(3)
+        elif m.group(4):
+            hh, mm, mer = int(m.group(4)), 0, m.group(5)
+        else:
+            hh, mm, mer = int(m.group(6)), 0, None
+        if mer:
+            hh = hh % 12 + (12 if mer.lower() == "pm" else 0)
+        elif hh < 12:
+            hh += 12   # casual plans without am/pm are afternoon or evening ("7:30", "around 3")
+        out.append((m.start(), hh + mm / 60))
+    return out
+
+
+def _days(text: str, sent: date) -> list[tuple[int, date]]:
+    out = []
+    for m in RE_MONTHDAY.finditer(text):
+        out.append((m.start(), date(sent.year, MONTHS.index(m.group(1).lower()) + 1, int(m.group(2)))))
+    taken = [(m.start(), m.end()) for m in RE_MONTHDAY.finditer(text)]
+    for m in RE_WEEKDAY.finditer(text):
+        # "Tuesday, October 27": the explicit date right after wins over the weekday name
+        if any(0 <= s - m.end() <= 3 for s, _ in taken):
+            continue
+        out.append((m.start(), planning_day(WEEKDAYS.index(m.group(1).lower()), sent)))
+    for m in RE_TODAY.finditer(text):
+        out.append((m.start(), sent))
+    return sorted(out)
+
+
+def parse(text: str, sent: datetime) -> When:
+    days, times = _days(text, sent.date()), _times(text)
+    vague = RE_VAGUE.search(text)
+    if not days:
+        return When(None, times[0][1] if times else None, vague.group(1).lower() if vague else None)
+    if not times:
+        return When(days[-1][1], None)
+    tpos, hour = times[-1]
+    before = [d for p, d in days if p < tpos]
+    # the day mentioned closest before the time ("move ... to Tuesday, October 27 at 4:00 PM"),
+    # else the first day after it ("8:30ish ... tonight")
+    day = before[-1] if before else days[0][1]
+    return When(day, hour)
+
+
+def part_of_day(hour: float) -> str:
+    return "morning" if hour < 12 else "afternoon" if hour < 17 else "evening"

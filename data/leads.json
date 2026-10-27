@@ -1,0 +1,441 @@
+{
+  "now": "2026-10-26T17:30:00-04:00",
+  "messages": [
+    {
+      "key": "gmail:c9144bf8288e0d39",
+      "source": "gmail",
+      "who": "Harriet Quill",
+      "text": "I got the job!! Let me take you out to celebrate. Wednesday at 7:30 at Khao Thai?",
+      "received_at": "2026-10-24T09:12:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L01"
+    },
+    {
+      "key": "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxODJkMThkM2QxNTY5NWJhY2I4NTFlMWZh",
+      "source": "instagram",
+      "who": "Boulderhaus",
+      "text": "Members get 20% off chalk this weekend.",
+      "received_at": "2026-10-24T10:00:00-04:00",
+      "label": "not_a_lead",
+      "reason": "promo",
+      "lead": null
+    },
+    {
+      "key": "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxZjNiOWQyMzMyODVhMmIyNGMxMzVlZjlk",
+      "source": "instagram",
+      "who": "Luna Marchetti",
+      "text": "climb at boulderhaus sunday around 3?? 🧗‍♀️",
+      "received_at": "2026-10-24T14:30:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L08"
+    },
+    {
+      "key": "whatsapp:wamid.HBgL14165550101OWU0ZJE5YTUWMMRLOGQ4MZQ2",
+      "source": "whatsapp",
+      "who": "Mom",
+      "text": "Don't forget brunch Sunday! Dad's making waffles ❤️",
+      "received_at": "2026-10-24T18:05:00-04:00",
+      "label": "not_a_lead",
+      "reason": "reminder of something already planned",
+      "lead": null
+    },
+    {
+      "key": "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxMTUxZWE4MGQ0MWE3YTBkMjJjNDA3NTNl",
+      "source": "instagram",
+      "who": "Dmitri Vasko",
+      "text": "game night at mine thursday 6:30! bring snacks",
+      "received_at": "2026-10-25T10:20:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L13"
+    },
+    {
+      "key": "gmail:1a7ced09afb0d08c",
+      "source": "gmail",
+      "who": "RideCycle",
+      "text": "Your receipt for Monday's 7 PM class.",
+      "received_at": "2026-10-25T11:00:00-04:00",
+      "label": "not_a_lead",
+      "reason": "receipt",
+      "lead": null
+    },
+    {
+      "key": "outlook:AAMkAGI2NzVmOTcxMjM1NzQzOWJjNjFhZmNhZTc4YWVjMDY2=",
+      "source": "outlook",
+      "who": "Benedikt Sorell",
+      "text": "Long time! Coffee or a walk sometime next week?",
+      "received_at": "2026-10-25T15:15:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L20"
+    },
+    {
+      "key": "messenger:m_AkgzxzeNqoW9VffpuXZlAh4BrZc",
+      "source": "messenger",
+      "who": "Theo Marsh",
+      "text": "costume ideas thread lol 👻",
+      "received_at": "2026-10-25T20:40:00-04:00",
+      "label": "not_a_lead",
+      "reason": "small talk, no plan",
+      "lead": null
+    },
+    {
+      "key": "gmail:87f9628394996a24",
+      "source": "gmail",
+      "who": "Maple Grove Dental",
+      "text": "Hi Aniket, Dr. Lam is out Wednesday morning. Could we move your cleaning to Tuesday, October 27 at 4:00 PM? Reply to confirm.",
+      "received_at": "2026-10-26T08:05:00-04:00",
+      "label": "reschedule",
+      "reason": "asks to move an existing booking",
+      "lead": "L04"
+    },
+    {
+      "key": "gmail:4f84ae29e7ee0d49",
+      "source": "gmail",
+      "who": "Talia Brennan",
+      "text": "Hello! Would Thursday, October 29 at 3:30 PM work for Leo's parent-teacher interview?",
+      "received_at": "2026-10-26T09:30:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L14"
+    },
+    {
+      "key": "discord:1564292520345640514",
+      "source": "discord",
+      "who": "#announcements",
+      "text": "Patch notes for the weekend update are up.",
+      "received_at": "2026-10-26T11:00:00-04:00",
+      "label": "not_a_lead",
+      "reason": "bot or channel announcement",
+      "lead": null
+    },
+    {
+      "key": "discord:1564311394713663134",
+      "source": "discord",
+      "who": "Juno Park",
+      "text": "trivia night at the pub sat at 8pm? our team needs a 4th",
+      "received_at": "2026-10-26T12:15:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L22"
+    },
+    {
+      "key": "whatsapp:wamid.HBgL14165550177NTCZOTZIMZK1OGI2OTGZOTNL",
+      "source": "whatsapp",
+      "who": "Felix Dunmore",
+      "text": "Got a 5pm opening Friday if you want it ✂️",
+      "received_at": "2026-10-26T13:00:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L12"
+    },
+    {
+      "key": "instagram:aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxZDljOTk2NDBkOTRkNThiNTYwYmE0M2Iw",
+      "source": "instagram",
+      "who": "Luna Marchetti",
+      "text": "ugh so sorry, tweaked my wrist. raincheck on climbing?",
+      "received_at": "2026-10-26T14:45:00-04:00",
+      "label": "cancellation",
+      "reason": "they called it off",
+      "lead": "L08"
+    },
+    {
+      "key": "whatsapp:wamid.HBgL16475550123NDY3ODY0ZMNHNDAYOGJLMWNH",
+      "source": "whatsapp",
+      "who": "Nadia Ferreira",
+      "text": "drinks tonight on the danforth? 8:30ish 🍸",
+      "received_at": "2026-10-26T16:10:00-04:00",
+      "label": "new_request",
+      "reason": "asks you to a plan",
+      "lead": "L07"
+    },
+    {
+      "key": "gmail:7a62d868cd2670ed",
+      "source": "gmail",
+      "who": "Parcel Express",
+      "text": "Your package has shipped.",
+      "received_at": "2026-10-26T17:00:00-04:00",
+      "label": "not_a_lead",
+      "reason": "shipping",
+      "lead": null
+    }
+  ],
+  "leads": [
+    {
+      "id": "L01",
+      "who": "Harriet Quill",
+      "source": "gmail",
+      "type": "new_request",
+      "status": "open",
+      "activity": "dinner",
+      "emoji": "🍜",
+      "title": "Dinner with Harriet",
+      "question": "Harriet wants to take you to dinner Wed at 7:30 PM at Khao Thai to celebrate her new job. Go?",
+      "start": "2026-10-28T19:30:00-04:00",
+      "end": "2026-10-28T21:00:00-04:00",
+      "when_text": null,
+      "place": "Khao Thai, Ossington",
+      "moves": null,
+      "note": null,
+      "history": {
+        "past_plans": 3,
+        "you_said_yes": 3,
+        "you_decided": 3,
+        "they_cancelled": 0
+      }
+    },
+    {
+      "id": "L08",
+      "who": "Luna Marchetti",
+      "source": "instagram",
+      "type": "new_request",
+      "status": "cancelled",
+      "activity": "climbing",
+      "emoji": "🧗",
+      "title": "Climbing with Luna",
+      "question": "Luna wants to go climbing Sun at 3:00 PM at Boulderhaus. Go?",
+      "start": "2026-11-01T15:00:00-04:00",
+      "end": "2026-11-01T17:00:00-04:00",
+      "when_text": null,
+      "place": "Boulderhaus, the Junction",
+      "moves": null,
+      "note": null,
+      "history": {
+        "past_plans": 3,
+        "you_said_yes": 1,
+        "you_decided": 1,
+        "they_cancelled": 2
+      }
+    },
+    {
+      "id": "L13",
+      "who": "Dmitri Vasko",
+      "source": "instagram",
+      "type": "new_request",
+      "status": "open",
+      "activity": "game_night",
+      "emoji": "🎲",
+      "title": "Game night at Dmitri's",
+      "question": "Dmitri's game night is Thu at 6:30 PM, but you'd be rushing over from soccer. Still go?",
+      "start": "2026-10-29T18:30:00-04:00",
+      "end": "2026-10-29T22:00:00-04:00",
+      "when_text": null,
+      "place": "the Junction",
+      "moves": null,
+      "note": "rushing",
+      "history": {
+        "past_plans": 2,
+        "you_said_yes": 2,
+        "you_decided": 2,
+        "they_cancelled": 0
+      }
+    },
+    {
+      "id": "L20",
+      "who": "Benedikt Sorell",
+      "source": "outlook",
+      "type": "new_request",
+      "status": "open",
+      "activity": "catch_up",
+      "emoji": "👋",
+      "title": "Catch-up with Ben",
+      "question": "Ben wants to catch up sometime next week, no day picked yet. Go?",
+      "start": null,
+      "end": null,
+      "when_text": "sometime next week",
+      "place": null,
+      "moves": null,
+      "note": null,
+      "history": {
+        "past_plans": 1,
+        "you_said_yes": 0,
+        "you_decided": 1,
+        "they_cancelled": 0
+      }
+    },
+    {
+      "id": "L04",
+      "who": "Maple Grove Dental",
+      "source": "gmail",
+      "type": "reschedule",
+      "status": "open",
+      "activity": "dental",
+      "emoji": "🦷",
+      "title": "Dental cleaning",
+      "question": "The dentist needs to move your cleaning from Wed morning to Tue at 4:00 PM. Okay?",
+      "start": "2026-10-27T16:00:00-04:00",
+      "end": "2026-10-27T17:00:00-04:00",
+      "when_text": null,
+      "place": "Maple Grove Dental, King St",
+      "moves": "Dental cleaning",
+      "note": null,
+      "history": {
+        "past_plans": 1,
+        "you_said_yes": 1,
+        "you_decided": 1,
+        "they_cancelled": 0
+      }
+    },
+    {
+      "id": "L14",
+      "who": "Talia Brennan",
+      "source": "gmail",
+      "type": "new_request",
+      "status": "open",
+      "activity": "parent_teacher",
+      "emoji": "🏫",
+      "title": "Parent-teacher chat",
+      "question": "Leo's teacher wants a parent-teacher chat Thu at 3:30 PM. Okay?",
+      "start": "2026-10-29T15:30:00-04:00",
+      "end": "2026-10-29T16:00:00-04:00",
+      "when_text": null,
+      "place": "Northside Elementary",
+      "moves": null,
+      "note": null,
+      "history": {
+        "past_plans": 0,
+        "you_said_yes": 0,
+        "you_decided": 0,
+        "they_cancelled": 0
+      }
+    },
+    {
+      "id": "L22",
+      "who": "Juno Park",
+      "source": "discord",
+      "type": "new_request",
+      "status": "open",
+      "activity": "trivia",
+      "emoji": "🍻",
+      "title": "Pub trivia with Juno",
+      "question": "Juno wants you for pub trivia Sat at 8:00 PM. You already have the vet and lunch that day. Still go?",
+      "start": "2026-10-31T20:00:00-04:00",
+      "end": "2026-10-31T22:00:00-04:00",
+      "when_text": null,
+      "place": null,
+      "moves": null,
+      "note": "busy_day",
+      "history": {
+        "past_plans": 1,
+        "you_said_yes": 1,
+        "you_decided": 1,
+        "they_cancelled": 0
+      }
+    },
+    {
+      "id": "L12",
+      "who": "Felix Dunmore",
+      "source": "whatsapp",
+      "type": "new_request",
+      "status": "open",
+      "activity": "haircut",
+      "emoji": "💈",
+      "title": "Haircut with Felix",
+      "question": "Felix can fit in your haircut Fri at 5:00 PM, before Theo's party. Book it?",
+      "start": "2026-10-30T17:00:00-04:00",
+      "end": "2026-10-30T17:45:00-04:00",
+      "when_text": null,
+      "place": "Fade Factory, Dundas West",
+      "moves": null,
+      "note": "before",
+      "history": {
+        "past_plans": 2,
+        "you_said_yes": 2,
+        "you_decided": 2,
+        "they_cancelled": 0
+      }
+    },
+    {
+      "id": "L07",
+      "who": "Nadia Ferreira",
+      "source": "whatsapp",
+      "type": "new_request",
+      "status": "open",
+      "activity": "drinks",
+      "emoji": "🍸",
+      "title": "Drinks with Nadia",
+      "question": "Nadia wants drinks tonight at 8:30 PM on the Danforth, right after spin. Go?",
+      "start": "2026-10-26T20:30:00-04:00",
+      "end": "2026-10-26T22:00:00-04:00",
+      "when_text": null,
+      "place": "the Danforth",
+      "moves": null,
+      "note": "right_after",
+      "history": {
+        "past_plans": 2,
+        "you_said_yes": 1,
+        "you_decided": 2,
+        "they_cancelled": 0
+      }
+    }
+  ],
+  "calendar": [
+    {
+      "id": "evt-spin",
+      "title": "Spin class",
+      "emoji": "🚴",
+      "start": "2026-10-26T19:00:00-04:00",
+      "end": "2026-10-26T20:00:00-04:00",
+      "place": "RideCycle, Liberty Village"
+    },
+    {
+      "id": "evt-bookclub",
+      "title": "Book club at Maya's",
+      "emoji": "📚",
+      "start": "2026-10-27T18:30:00-04:00",
+      "end": "2026-10-27T20:00:00-04:00",
+      "place": "the Annex"
+    },
+    {
+      "id": "evt-dental",
+      "title": "Dental cleaning",
+      "emoji": "🦷",
+      "start": "2026-10-28T09:30:00-04:00",
+      "end": "2026-10-28T10:30:00-04:00",
+      "place": "Maple Grove Dental, King St"
+    },
+    {
+      "id": "evt-soccer",
+      "title": "Soccer league game",
+      "emoji": "⚽",
+      "start": "2026-10-29T17:00:00-04:00",
+      "end": "2026-10-29T18:00:00-04:00",
+      "place": "Cherry Beach"
+    },
+    {
+      "id": "evt-halloween",
+      "title": "Halloween party at Theo's",
+      "emoji": "🎃",
+      "start": "2026-10-30T19:30:00-04:00",
+      "end": "2026-10-30T23:00:00-04:00",
+      "place": "Roncesvalles"
+    },
+    {
+      "id": "evt-vet",
+      "title": "Biscuit's vet checkup",
+      "emoji": "🐶",
+      "start": "2026-10-31T10:00:00-04:00",
+      "end": "2026-10-31T11:00:00-04:00",
+      "place": "Paws & Whiskers, Danforth"
+    },
+    {
+      "id": "evt-priya",
+      "title": "Lunch with Priya",
+      "emoji": "🥗",
+      "start": "2026-10-31T12:30:00-04:00",
+      "end": "2026-10-31T14:00:00-04:00",
+      "place": "Cafe Lumen, King West"
+    },
+    {
+      "id": "evt-brunch",
+      "title": "Brunch with Mom & Dad",
+      "emoji": "🥞",
+      "start": "2026-11-01T11:00:00-05:00",
+      "end": "2026-11-01T13:00:00-05:00",
+      "place": "Mississauga"
+    }
+  ],
+  "mismatches": []
+}

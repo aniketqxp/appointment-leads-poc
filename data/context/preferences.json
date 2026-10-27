@@ -1,0 +1,12 @@
+{
+  "timezone": "America/Toronto",
+  "now": "2026-10-26T17:30:00-04:00",
+  "busy_day_threshold": 2,
+  "right_after_gap_min": 30,
+  "rush_window_min": 60,
+  "before_window_min": 120,
+  "travel_model": {
+    "base_min": 5,
+    "min_per_km": 2.5
+  }
+}
