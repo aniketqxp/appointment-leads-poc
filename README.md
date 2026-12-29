@@ -83,6 +83,16 @@ Lead ids are stable per thread and come from `data/lead_ids.json`. That file sta
 
 The source icons are simple brand-coloured glyphs, not the official logos.
 
+## Challenge set
+
+`challenge/` holds 18 authored synthetic cases (not an independent generalization test). `challenge/baseline.json` is the historical pre-fix record (5/18, never regenerate it); `challenge/postfix_results.json` is the current result (18/18). Policies the cases settled:
+
+- Times are built in America/Toronto, so DST offsets follow the date; messages are ordered by instant.
+- A plan that overlaps a calendar event or another open plan gets an "overlap" note.
+- In one thread, the same activity while open is an update of that lead; a different activity, or any plan after a cancellation, is a new lead. A cancellation applies to the thread's latest lead.
+- Quoted replies (including wrapped "On ... wrote:" and Outlook forward blocks) and Gmail DRAFT/SENT items are ignored.
+- An ask from someone not in contacts still becomes a lead, flagged `unknown_sender`; the owner decides Yes or No.
+
 ## Production integration notes
 
 | Source | How to receive | Notes |

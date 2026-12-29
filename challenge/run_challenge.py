@@ -2,7 +2,9 @@
 """Run the 18 challenge cases against the pipeline (read-only: works in temp copies of data/).
 
   python challenge/run_challenge.py            print per-case pass/fail and field diffs
-  python challenge/run_challenge.py --record   also write challenge/baseline.json (expected + actual)
+  python challenge/run_challenge.py --record-postfix   write challenge/postfix_results.json (current behaviour)
+
+challenge/baseline.json is the HISTORICAL pre-fix result (5/18) and must not be regenerated.
 
 It never edits the detector, data/ or the page. Failing cases are expected until the detector is fixed.
 """
@@ -91,14 +93,14 @@ def main() -> int:
         for d in r["diffs"]:
             print("    - " + d)
     n = sum(r["passed"] for r in rows)
-    print(f"\nbaseline: {n}/{len(rows)} challenge cases pass on the untouched pipeline")
-    if "--record" in sys.argv:
-        out = {"kind": "authored synthetic challenge set, not independent generalization",
+    print(f"\nbaseline: {n}/{len(rows)} challenge cases pass on the current pipeline")
+    if "--record-postfix" in sys.argv:
+        out = {"kind": "post-fix results of the authored synthetic challenge set, not independent generalization",
                "passed": n, "total": len(rows), "cases": rows}
-        with open(os.path.join(HERE, "baseline.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(HERE, "postfix_results.json"), "w", encoding="utf-8") as f:
             json.dump(out, f, indent=2, ensure_ascii=False)
             f.write("\n")
-        print("wrote challenge/baseline.json")
+        print("wrote challenge/postfix_results.json")
     return 0
 
 

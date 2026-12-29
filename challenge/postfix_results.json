@@ -1,0 +1,750 @@
+{
+  "kind": "post-fix results of the authored synthetic challenge set, not independent generalization",
+  "passed": 18,
+  "total": 18,
+  "cases": [
+    {
+      "id": "C01",
+      "area": "dst_offset",
+      "note": "Fall-back Sunday 2026-11-01 is EST (-05:00)",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "start": "2026-11-01T15:00:00-05:00",
+            "end": "2026-11-01T16:30:00-05:00",
+            "status": "open"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks sunday at 3pm?",
+            "received_at": "2026-10-30T18:00:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2026-11-01T15:00:00-05:00",
+            "end": "2026-11-01T16:30:00-05:00",
+            "status": "open",
+            "note": null,
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks Sun at 3:00 PM. Go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C02",
+      "area": "dst_offset",
+      "note": "Spring-forward Sunday 2027-03-14 is EDT (-04:00)",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "start": "2027-03-14T15:00:00-04:00",
+            "end": "2027-03-14T16:30:00-04:00",
+            "status": "open"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks sunday at 3pm?",
+            "received_at": "2027-03-12T18:00:00-05:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2027-03-14T15:00:00-04:00",
+            "end": "2027-03-14T16:30:00-04:00",
+            "status": "open",
+            "note": null,
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks Sun at 3:00 PM. Go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C03",
+      "area": "dst_order",
+      "note": "Ask at 01:30 EDT, cancel at 01:10 EST (40 min later); order by instant, not by string",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          },
+          {
+            "label": "cancellation",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "status": "cancelled"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks tonight at 9?",
+            "received_at": "2026-11-01T01:30:00-04:00"
+          },
+          {
+            "label": "cancellation",
+            "has_lead": true,
+            "text": "so sorry, raincheck on drinks",
+            "received_at": "2026-11-01T01:10:00-05:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2026-11-01T21:00:00-05:00",
+            "end": "2026-11-01T22:30:00-05:00",
+            "status": "cancelled",
+            "note": null,
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks tonight at 9:00 PM. Go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C04",
+      "area": "overlap",
+      "note": "Drinks 7:30-9:00 PM Mon starts inside Spin class 7-8 PM",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "start": "2026-10-26T19:30:00-04:00",
+            "note": "overlap"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks tonight at 7:30?",
+            "received_at": "2026-10-26T16:10:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2026-10-26T19:30:00-04:00",
+            "end": "2026-10-26T21:00:00-04:00",
+            "status": "open",
+            "note": "overlap",
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks tonight at 7:30 PM, but it overlaps spin. Still go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C05",
+      "area": "overlap",
+      "note": "Climbing 6:30-8:30 PM Mon runs into Spin class at 7 PM",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "start": "2026-10-26T18:30:00-04:00",
+            "note": "overlap"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "climb tonight at 6:30?",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2026-10-26T18:30:00-04:00",
+            "end": "2026-10-26T20:30:00-04:00",
+            "status": "open",
+            "note": "overlap",
+            "title": "Climbing with Nadia",
+            "question": "Nadia wants to go climbing tonight at 6:30 PM, but it overlaps spin. Still go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C06",
+      "area": "simultaneous",
+      "note": "Two different people ask for Wed 7 PM; both stay open, the later one flags the clash",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          },
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "start": "2026-10-28T19:00:00-04:00",
+            "note": null
+          },
+          {
+            "start": "2026-10-28T19:00:00-04:00",
+            "note": "overlap"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks wednesday at 7pm?",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          },
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "trivia wed at 7pm?",
+            "received_at": "2026-10-26T12:05:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2026-10-28T19:00:00-04:00",
+            "end": "2026-10-28T20:30:00-04:00",
+            "status": "open",
+            "note": null,
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks Wed at 7:00 PM. Go?"
+          },
+          {
+            "id": "L22",
+            "who": "Juno Park",
+            "start": "2026-10-28T19:00:00-04:00",
+            "end": "2026-10-28T21:00:00-04:00",
+            "status": "open",
+            "note": "overlap",
+            "title": "Pub trivia with Juno",
+            "question": "Juno wants you for pub trivia Wed at 7:00 PM, but it overlaps your plan with Nadia. Still go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C07",
+      "area": "simultaneous",
+      "note": "Same person, same thread, two different plans: two leads, neither overwritten",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          },
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "title": "Drinks with Nadia",
+            "status": "open"
+          },
+          {
+            "title": "Dinner with Nadia",
+            "status": "open"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks wednesday at 8pm?",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          },
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "or dinner thursday at 7?",
+            "received_at": "2026-10-26T12:30:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2026-10-28T20:00:00-04:00",
+            "end": "2026-10-28T21:30:00-04:00",
+            "status": "open",
+            "note": null,
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks Wed at 8:00 PM. Go?"
+          },
+          {
+            "id": "N02",
+            "who": "Nadia Ferreira",
+            "start": "2026-10-29T19:00:00-04:00",
+            "end": "2026-10-29T20:30:00-04:00",
+            "status": "open",
+            "note": null,
+            "title": "Dinner with Nadia",
+            "question": "Nadia wants to take you to dinner Thu at 7:00 PM. Go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C08",
+      "area": "cancellation",
+      "note": "Cancellation wording with no open plan is not a lead and must not crash",
+      "expected": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false
+          }
+        ],
+        "leads": []
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false,
+            "text": "so sorry, can't make it",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          }
+        ],
+        "leads": []
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C09",
+      "area": "cancellation",
+      "note": "Plan, cancel, then a fresh plan in the same thread: old one stays cancelled, new one open",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          },
+          {
+            "label": "cancellation",
+            "has_lead": true
+          },
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "start": "2026-10-28T20:00:00-04:00",
+            "status": "cancelled"
+          },
+          {
+            "start": "2026-10-30T20:00:00-04:00",
+            "status": "open"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks wednesday at 8pm?",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          },
+          {
+            "label": "cancellation",
+            "has_lead": true,
+            "text": "so sorry, raincheck",
+            "received_at": "2026-10-26T12:10:00-04:00"
+          },
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "how about drinks friday at 8pm?",
+            "received_at": "2026-10-26T12:20:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L07",
+            "who": "Nadia Ferreira",
+            "start": "2026-10-28T20:00:00-04:00",
+            "end": "2026-10-28T21:30:00-04:00",
+            "status": "cancelled",
+            "note": null,
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks Wed at 8:00 PM. Go?"
+          },
+          {
+            "id": "N02",
+            "who": "Nadia Ferreira",
+            "start": "2026-10-30T20:00:00-04:00",
+            "end": "2026-10-30T21:30:00-04:00",
+            "status": "open",
+            "note": "overlap",
+            "title": "Drinks with Nadia",
+            "question": "Nadia wants drinks Fri at 8:00 PM, but it overlaps Theo's party. Still go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C10",
+      "area": "quote",
+      "note": "Reply that only quotes the earlier ask above an 'On ... wrote:' line wrapped across two lines",
+      "expected": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false
+          }
+        ],
+        "leads": []
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false,
+            "text": "Thanks, noted!",
+            "received_at": "2026-10-26T15:00:00-04:00"
+          }
+        ],
+        "leads": []
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C11",
+      "area": "quote",
+      "note": "'>' quoted lines are stripped; only 'ok sounds good' remains",
+      "expected": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false
+          }
+        ],
+        "leads": []
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false,
+            "text": "ok sounds good",
+            "received_at": "2026-10-26T15:00:00-04:00"
+          }
+        ],
+        "leads": []
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C12",
+      "area": "quote",
+      "note": "Outlook forward block without <hr> (divRplyFwdMsg) holds an old ask",
+      "expected": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false
+          }
+        ],
+        "leads": []
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false,
+            "text": "Thanks!",
+            "received_at": "2026-10-26T15:00:00-04:00"
+          }
+        ],
+        "leads": []
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C13",
+      "area": "draft",
+      "note": "Gmail DRAFT of the owner's own unsent text must be dropped by the adapter",
+      "expected": {
+        "messages": [],
+        "leads": []
+      },
+      "actual": {
+        "messages": [],
+        "leads": []
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C14",
+      "area": "unknown_contact",
+      "note": "Real-looking ask from a number not in contacts: surface it, do not silently drop",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "who": "Sam Unknown",
+            "status": "open"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "drinks friday at 8pm?",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "N01",
+            "who": "Sam Unknown",
+            "start": "2026-10-30T20:00:00-04:00",
+            "end": "2026-10-30T21:30:00-04:00",
+            "status": "open",
+            "note": "overlap",
+            "title": "Drinks with Sam",
+            "question": "Sam wants drinks Fri at 8:00 PM, but it overlaps Theo's party. Still go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C15",
+      "area": "unknown_contact",
+      "note": "Promo from an unknown number is still noise",
+      "expected": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false
+          }
+        ],
+        "leads": []
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false,
+            "text": "50% off drinks this week!",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          }
+        ],
+        "leads": []
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C16",
+      "area": "adapter",
+      "note": "iMessage: outgoing row and text-less row dropped, one incoming kept",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "who": "Maya Lindgren",
+            "start": "2026-10-30T19:00:00-04:00"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "dinner friday at 7?",
+            "received_at": "2026-10-26T12:02:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "N01",
+            "who": "Maya Lindgren",
+            "start": "2026-10-30T19:00:00-04:00",
+            "end": "2026-10-30T20:30:00-04:00",
+            "status": "open",
+            "note": "overlap",
+            "title": "Dinner with Maya",
+            "question": "Maya wants to take you to dinner Fri at 7:00 PM, but it overlaps Theo's party. Still go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C17",
+      "area": "adapter",
+      "note": "Discord bot posting an ask-shaped message is not a lead",
+      "expected": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false
+          }
+        ],
+        "leads": []
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "not_a_lead",
+            "has_lead": false,
+            "text": "trivia night sat at 8pm? join us",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          }
+        ],
+        "leads": []
+      },
+      "passed": true,
+      "diffs": []
+    },
+    {
+      "id": "C18",
+      "area": "adapter",
+      "note": "ISO timestamp with a 'Z' suffix (valid ISO 8601) must parse",
+      "expected": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true
+          }
+        ],
+        "leads": [
+          {
+            "who": "Juno Park",
+            "start": "2026-10-31T20:00:00-04:00"
+          }
+        ]
+      },
+      "actual": {
+        "messages": [
+          {
+            "label": "new_request",
+            "has_lead": true,
+            "text": "trivia sat at 8pm?",
+            "received_at": "2026-10-26T12:00:00-04:00"
+          }
+        ],
+        "leads": [
+          {
+            "id": "L22",
+            "who": "Juno Park",
+            "start": "2026-10-31T20:00:00-04:00",
+            "end": "2026-10-31T22:00:00-04:00",
+            "status": "open",
+            "note": "busy_day",
+            "title": "Pub trivia with Juno",
+            "question": "Juno wants you for pub trivia Sat at 8:00 PM. You already have the vet and lunch that day. Still go?"
+          }
+        ]
+      },
+      "passed": true,
+      "diffs": []
+    }
+  ]
+}

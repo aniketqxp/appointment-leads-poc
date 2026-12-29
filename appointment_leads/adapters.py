@@ -26,18 +26,33 @@ def iso_local(dt: datetime) -> str:
     return dt.astimezone(TZ).isoformat()
 
 
+def parse_iso(ts: str) -> datetime:
+    """datetime.fromisoformat on Python 3.10 rejects a trailing 'Z'; accept it as UTC."""
+    return datetime.fromisoformat(ts[:-1] + "+00:00" if ts.endswith(("Z", "z")) else ts)
+
+
 def strip_html(s: str) -> str:
-    s = re.sub(r"(?is)<hr.*", "", s)                 # Outlook puts the quoted original after <hr>
+    # Outlook puts the quoted original after <hr>, or inside divRplyFwdMsg / a blockquote
+    s = re.sub(r"(?is)<hr.*|<div[^>]*id=[\"']?divRplyFwdMsg.*|<blockquote.*", "", s)
     s = re.sub(r"(?i)<br\s*/?>|</p>", "\n", s)
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
     return "\n".join(" ".join(line.split()) for line in s.splitlines() if line.strip())
 
 
+def _reply_header(lines: list[str], i: int) -> bool:
+    """'On <date> <name> wrote:' (clients wrap it over up to 3 lines) or a 'From:/Sent:' forward header."""
+    first = lines[i].strip()
+    if first.startswith("On "):
+        return bool(re.match(r"^On .+ wrote:$", " ".join(x.strip() for x in lines[i:i + 3]).split("wrote:")[0] + "wrote:"))             and "wrote:" in " ".join(x.strip() for x in lines[i:i + 3])
+    return bool(re.match(r"^From:\s*\S", first) and i + 1 < len(lines) and re.match(r"^(Sent|Date):", lines[i + 1].strip()))
+
+
 def strip_quoted(text: str) -> str:
     out = []
-    for line in text.splitlines():
-        if re.match(r"^On .+ wrote:$", line.strip()) or line.startswith("-----Original"):
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if _reply_header(lines, i) or line.startswith("-----Original"):
             break
         if line.startswith(">"):
             continue
@@ -52,6 +67,8 @@ def b64url_decode(data: str) -> str:
 # ---------------------------------------------------------------- Gmail
 def gmail(payload: list[dict], ctx: dict | None = None) -> Iterable[Message]:
     for m in payload:
+        if {"DRAFT", "SENT"} & set(m.get("labelIds", [])):   # the owner's own unsent or sent mail, not inbound
+            continue
         headers = {h["name"].lower(): h["value"] for h in m["payload"]["headers"]}
         name, addr = parseaddr(headers.get("from", ""))
 
@@ -77,7 +94,7 @@ def outlook(payload: dict, ctx: dict | None = None) -> Iterable[Message]:
         body = m["body"]["content"]
         text = strip_html(body) if m["body"]["contentType"] == "html" else body
         sender = m["from"]["emailAddress"]
-        received = datetime.fromisoformat(m["receivedDateTime"].replace("Z", "+00:00"))
+        received = parse_iso(m["receivedDateTime"])
         yield Message("outlook", m["id"], m["conversationId"], sender.get("name") or sender["address"],
                       sender["address"].lower(), iso_local(received), strip_quoted(text), subject=m.get("subject"),
                       meta={"inference": m.get("inferenceClassification")})
@@ -132,7 +149,7 @@ def whatsapp(payload: list[dict], ctx: dict | None = None) -> Iterable[Message]:
 def discord(payload: list[dict], ctx: dict | None = None) -> Iterable[Message]:
     for m in payload:
         a = m["author"]
-        ts = datetime.fromisoformat(m["timestamp"])
+        ts = parse_iso(m["timestamp"])
         yield Message("discord", m["id"], m["channel_id"], a.get("global_name") or a["username"], a["id"],
                       iso_local(ts), m["content"], is_group="guild_id" in m,
                       meta={"bot": bool(a.get("bot")), "guild_id": m.get("guild_id"), "username": a["username"]})
@@ -169,7 +186,7 @@ def source_for_file(filename: str) -> str | None:
 
 
 def load_raw_dir(raw_dir: str, ctx: dict | None = None) -> list[Message]:
-    """Load every recognised file in raw_dir. Returns messages sorted by time."""
+    """Load every recognised file in raw_dir. Returns messages sorted by instant."""
     msgs: list[Message] = []
     for fn in sorted(os.listdir(raw_dir)):
         src = source_for_file(fn)
@@ -177,5 +194,5 @@ def load_raw_dir(raw_dir: str, ctx: dict | None = None) -> list[Message]:
             continue
         with open(os.path.join(raw_dir, fn), encoding="utf-8") as f:
             msgs.extend(ADAPTERS[src](json.load(f), ctx))
-    msgs.sort(key=lambda m: m.received_at)
+    msgs.sort(key=lambda m: datetime.fromisoformat(m.received_at))   # by instant: offsets differ across a DST change
     return msgs

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import Optional
+from typing import Optional, Sequence
 
 from .context import Context
 
@@ -24,11 +24,17 @@ def _hours(dt: datetime) -> float:
 
 
 def check(ctx: Context, start: Optional[datetime], end: Optional[datetime], place: Optional[str],
-          service: bool, ignore: Optional[str] = None) -> Optional[Note]:
+          service: bool, ignore: Optional[str] = None,
+          others: Sequence[tuple[str, datetime, datetime]] = ()) -> Optional[Note]:
+    """`others` are (label, start, end) of plans still waiting on the owner (open leads)."""
     if start is None or end is None:
         return None
     p = ctx.prefs
     day = [e for e in ctx.events_on(start.date()) if e.id != ignore]
+    clash = [(e.short, e.start, e.end) for e in day] + list(others)
+    hit = next((name for name, s, e in sorted(clash, key=lambda x: x[1]) if s < end and start < e), None)
+    if hit:                                   # a real interval overlap beats every softer note
+        return Note("overlap", f", but it overlaps {hit}", True)
     prev = [e for e in day if e.end <= start]
     if prev:
         e = prev[-1]
