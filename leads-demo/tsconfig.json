@@ -1,0 +1,5 @@
+{
+  "compilerOptions": { "target": "ES2020", "module": "ESNext", "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true, "skipLibCheck": true, "noEmit": true, "lib": ["ES2020", "DOM"],
+    "baseUrl": ".", "paths": { "react/jsx-runtime": ["node_modules/@types/react/jsx-runtime.d.ts"], "react": ["node_modules/@types/react/index.d.ts"], "grok/canvas": ["src/grokCanvasShim.ts"] } },
+  "include": ["src", "../web/demo_page.tsx"]
+}
