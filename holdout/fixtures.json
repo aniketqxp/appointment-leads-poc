@@ -1,0 +1,894 @@
+{
+ "cases": [
+  {
+   "id": "H01",
+   "category": "ambiguous",
+   "rationale": "Two candidate days, none chosen: one question, no start time.",
+   "raw": {
+    "whatsapp_h": [
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Nadia Ferreira"
+             },
+             "wa_id": "16475550123"
+            }
+           ],
+           "messages": [
+            {
+             "from": "16475550123",
+             "id": "wamid.h01",
+             "timestamp": "1793023200",
+             "type": "text",
+             "text": {
+              "body": "thinking thai for dinner, thursday or friday, which is better for you?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "whatsapp:wamid.h01": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": null,
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H02",
+   "category": "ambiguous",
+   "rationale": "Open-ended invitation with no activity or day still needs an answer.",
+   "raw": {
+    "discord_h": [
+     {
+      "id": "h02",
+      "channel_id": "dm-7002",
+      "timestamp": "2026-10-26T15:00:00+00:00",
+      "content": "we should hang out soon, are you around at all?",
+      "author": {
+       "id": "7002",
+       "username": "rosa",
+       "global_name": "Rosa Quintero"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "discord:h02": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Rosa Quintero",
+      "start": null,
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H03",
+   "category": "ambiguous",
+   "rationale": "A maybe that asks nothing is not yet an invitation.",
+   "raw": {
+    "outlook_h": {
+     "value": [
+      {
+       "id": "h03",
+       "receivedDateTime": "2026-10-26T14:00:00Z",
+       "conversationId": "ch03",
+       "subject": "re",
+       "body": {
+        "contentType": "html",
+        "content": "<p>I might do dinner on Saturday, not sure yet. Will let you know.</p>"
+       },
+       "from": {
+        "emailAddress": {
+         "name": "Benedikt Sorell",
+         "address": "b.sorell@example.com"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "expect": {
+    "labels": {
+     "outlook:h03": "not_a_lead"
+    },
+    "leads": []
+   }
+  },
+  {
+   "id": "H04",
+   "category": "forwarded",
+   "rationale": "A forwarded invite shared only for gossip is not an invite to the owner.",
+   "raw": {
+    "gmail_h": [
+     {
+      "id": "h04",
+      "threadId": "h04",
+      "labelIds": [
+       "INBOX"
+      ],
+      "snippet": "lol look what I got sent by mistake\n\n---",
+      "internalDate": "1793026800000",
+      "payload": {
+       "mimeType": "multipart/alternative",
+       "headers": [
+        {
+         "name": "From",
+         "value": "Theo Marsh <theo@example.com>"
+        },
+        {
+         "name": "Subject",
+         "value": "hi"
+        }
+       ],
+       "parts": [
+        {
+         "mimeType": "text/plain",
+         "body": {
+          "data": "bG9sIGxvb2sgd2hhdCBJIGdvdCBzZW50IGJ5IG1pc3Rha2UKCi0tLS0tLS0tLS0gRm9yd2FyZGVkIG1lc3NhZ2UgLS0tLS0tLS0tCkZyb206IERlbHBoaW5lIEFycm91eCA8ZGVscGhpbmVAZXhhbXBsZS5jb20-CkRhdGU6IFNhdCwgT2N0IDI0LCAyMDI2ClN1YmplY3Q6IHBsYW5zClRvOiA8ZnJpZW5kQGV4YW1wbGUuY29tPgoKRGlubmVyIEZyaWRheSBhdCA4Pw"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "gmail:h04": "not_a_lead"
+    },
+    "leads": []
+   }
+  },
+  {
+   "id": "H05",
+   "category": "forwarded",
+   "rationale": "Sender asks the owner to join the forwarded event: Fri 7 PM.",
+   "raw": {
+    "gmail_h": [
+     {
+      "id": "h05",
+      "threadId": "h05",
+      "labelIds": [
+       "INBOX"
+      ],
+      "snippet": "Want to come with me? Details below.\n\n--",
+      "internalDate": "1793026800000",
+      "payload": {
+       "mimeType": "multipart/alternative",
+       "headers": [
+        {
+         "name": "From",
+         "value": "Maya Lindgren <maya@example.com>"
+        },
+        {
+         "name": "Subject",
+         "value": "hi"
+        }
+       ],
+       "parts": [
+        {
+         "mimeType": "text/plain",
+         "body": {
+          "data": "V2FudCB0byBjb21lIHdpdGggbWU_IERldGFpbHMgYmVsb3cuCgotLS0tLS0tLS0tIEZvcndhcmRlZCBtZXNzYWdlIC0tLS0tLS0tLQpGcm9tOiBEZWxwaGluZSBBcnJvdXggPGRlbHBoaW5lQGV4YW1wbGUuY29tPgpEYXRlOiBTYXQsIE9jdCAyNCwgMjAyNgpTdWJqZWN0OiBwbGFucwpUbzogPGZyaWVuZEBleGFtcGxlLmNvbT4KClRhc3RpbmcgZGlubmVyLCBGcmlkYXkgYXQgNyBQTS4"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "gmail:h05": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Maya Lindgren",
+      "start": "2026-10-30T19:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H06",
+   "category": "time_zone",
+   "rationale": "5 PM Pacific on Wed Oct 28 is 8 PM in Toronto.",
+   "raw": {
+    "gmail_h": [
+     {
+      "id": "h06",
+      "threadId": "h06",
+      "labelIds": [
+       "INBOX"
+      ],
+      "snippet": "Video dinner catch up Wednesday at 5pm P",
+      "internalDate": "1793030400000",
+      "payload": {
+       "mimeType": "multipart/alternative",
+       "headers": [
+        {
+         "name": "From",
+         "value": "Ines Valcourt <ines@example.com>"
+        },
+        {
+         "name": "Subject",
+         "value": "hi"
+        }
+       ],
+       "parts": [
+        {
+         "mimeType": "text/plain",
+         "body": {
+          "data": "VmlkZW8gZGlubmVyIGNhdGNoIHVwIFdlZG5lc2RheSBhdCA1cG0gUGFjaWZpYz8"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "gmail:h06": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Ines Valcourt",
+      "start": "2026-10-28T20:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H07",
+   "category": "time_zone",
+   "rationale": "9 PM London (GMT after Oct 25) on Thu Oct 29 is 5 PM in Toronto.",
+   "raw": {
+    "whatsapp_h": [
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Callum Reyes"
+             },
+             "wa_id": "447700900123"
+            }
+           ],
+           "messages": [
+            {
+             "from": "447700900123",
+             "id": "wamid.h07",
+             "timestamp": "1793030400",
+             "type": "text",
+             "text": {
+              "body": "drinks over video thursday 9pm London time?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "whatsapp:wamid.h07": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Callum Reyes",
+      "start": "2026-10-29T17:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H08",
+   "category": "time_zone",
+   "rationale": "Sent 01:30Z Tue, which is Mon evening in Toronto, so 'tomorrow' is Tue.",
+   "raw": {
+    "outlook_h": {
+     "value": [
+      {
+       "id": "h08",
+       "receivedDateTime": "2026-10-27T01:30:00Z",
+       "conversationId": "ch08",
+       "subject": "re",
+       "body": {
+        "contentType": "html",
+        "content": "<p>Dinner tomorrow at 9pm?</p>"
+       },
+       "from": {
+        "emailAddress": {
+         "name": "Harriet Quill",
+         "address": "harriet.quill@example.com"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "expect": {
+    "labels": {
+     "outlook:h08": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Harriet Quill",
+      "start": "2026-10-27T21:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H09",
+   "category": "cancellation",
+   "rationale": "Casual bail-out cancels the open plan.",
+   "raw": {
+    "discord_h": [
+     {
+      "id": "h09a",
+      "channel_id": "dm-7009",
+      "timestamp": "2026-10-26T14:00:00+00:00",
+      "content": "trivia friday at 9pm?",
+      "author": {
+       "id": "7009",
+       "username": "juno",
+       "global_name": "Juno Park"
+      }
+     },
+     {
+      "id": "h09b",
+      "channel_id": "dm-7009",
+      "timestamp": "2026-10-26T18:00:00+00:00",
+      "content": "gonna have to bail, work thing came up",
+      "author": {
+       "id": "7009",
+       "username": "juno",
+       "global_name": "Juno Park"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "discord:h09a": "new_request",
+     "discord:h09b": "cancellation"
+    },
+    "leads": [
+     {
+      "who": "Juno Park",
+      "start": "2026-10-30T21:00:00-04:00",
+      "status": "cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H10",
+   "category": "rebook",
+   "rationale": "Cannot do Wed, offers Thu same time: one open plan moved to Thu 8 PM.",
+   "raw": {
+    "whatsapp_h": [
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Owen Takeda"
+             },
+             "wa_id": "14165550311"
+            }
+           ],
+           "messages": [
+            {
+             "from": "14165550311",
+             "id": "wamid.h10a",
+             "timestamp": "1793019600",
+             "type": "text",
+             "text": {
+              "body": "drinks wednesday at 8pm?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Owen Takeda"
+             },
+             "wa_id": "14165550311"
+            }
+           ],
+           "messages": [
+            {
+             "from": "14165550311",
+             "id": "wamid.h10b",
+             "timestamp": "1793034000",
+             "type": "text",
+             "text": {
+              "body": "can't make it wednesday anymore, could we do thursday same time?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "whatsapp:wamid.h10a": "new_request",
+     "whatsapp:wamid.h10b": "reschedule"
+    },
+    "leads": [
+     {
+      "who": "Owen Takeda",
+      "start": "2026-10-29T20:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H11",
+   "category": "thread_conflict",
+   "rationale": "A later message changes only the time of the same plan.",
+   "raw": {
+    "whatsapp_h": [
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Nadia Ferreira"
+             },
+             "wa_id": "16475550123"
+            }
+           ],
+           "messages": [
+            {
+             "from": "16475550123",
+             "id": "wamid.h11a",
+             "timestamp": "1793019600",
+             "type": "text",
+             "text": {
+              "body": "dinner friday at 6?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Nadia Ferreira"
+             },
+             "wa_id": "16475550123"
+            }
+           ],
+           "messages": [
+            {
+             "from": "16475550123",
+             "id": "wamid.h11b",
+             "timestamp": "1793020800",
+             "type": "text",
+             "text": {
+              "body": "actually can we make it 8 instead?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "whatsapp:wamid.h11a": "new_request",
+     "whatsapp:wamid.h11b": "reschedule"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": "2026-10-30T20:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H12",
+   "category": "thread_conflict",
+   "rationale": "Two people want Tue 7 PM, during book club: both stay open and both flag the overlap.",
+   "raw": {
+    "whatsapp_h": [
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Nadia Ferreira"
+             },
+             "wa_id": "16475550123"
+            }
+           ],
+           "messages": [
+            {
+             "from": "16475550123",
+             "id": "wamid.h12a",
+             "timestamp": "1793019600",
+             "type": "text",
+             "text": {
+              "body": "drinks tuesday at 7?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Mom"
+             },
+             "wa_id": "14165550101"
+            }
+           ],
+           "messages": [
+            {
+             "from": "14165550101",
+             "id": "wamid.h12b",
+             "timestamp": "1793021400",
+             "type": "text",
+             "text": {
+              "body": "family dinner tuesday at 7pm?"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "whatsapp:wamid.h12a": "new_request",
+     "whatsapp:wamid.h12b": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": "2026-10-27T19:00:00-04:00",
+      "status": "open",
+      "note": "overlap"
+     },
+     {
+      "who": "Mom",
+      "start": "2026-10-27T19:00:00-04:00",
+      "status": "open",
+      "note": "overlap"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H13",
+   "category": "unrelated",
+   "rationale": "A one-time code is not a plan.",
+   "raw": {
+    "whatsapp_h": [
+     {
+      "object": "whatsapp_business_account",
+      "entry": [
+       {
+        "id": "1",
+        "changes": [
+         {
+          "field": "messages",
+          "value": {
+           "messaging_product": "whatsapp",
+           "metadata": {
+            "phone_number_id": "1"
+           },
+           "contacts": [
+            {
+             "profile": {
+              "name": "Maple Credit Union"
+             },
+             "wa_id": "14165550777"
+            }
+           ],
+           "messages": [
+            {
+             "from": "14165550777",
+             "id": "wamid.h13",
+             "timestamp": "1793030400",
+             "type": "text",
+             "text": {
+              "body": "Your verification code is 482913. It expires in 10 minutes."
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "whatsapp:wamid.h13": "not_a_lead"
+    },
+    "leads": []
+   }
+  },
+  {
+   "id": "H14",
+   "category": "unrelated",
+   "rationale": "Restaurant marketing is not a personal invitation.",
+   "raw": {
+    "gmail_h": [
+     {
+      "id": "h14",
+      "threadId": "h14",
+      "labelIds": [
+       "INBOX"
+      ],
+      "snippet": "Our autumn dinner series is back, Thursd",
+      "internalDate": "1793030400000",
+      "payload": {
+       "mimeType": "multipart/alternative",
+       "headers": [
+        {
+         "name": "From",
+         "value": "Juniper Table <hello@junipertable.example.com>"
+        },
+        {
+         "name": "Subject",
+         "value": "hi"
+        }
+       ],
+       "parts": [
+        {
+         "mimeType": "text/plain",
+         "body": {
+          "data": "T3VyIGF1dHVtbiBkaW5uZXIgc2VyaWVzIGlzIGJhY2ssIFRodXJzZGF5cyBhdCA3cG0uIFdoeSBub3QgcmVzZXJ2ZSB5b3VyIHNlYXQ_"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "gmail:h14": "not_a_lead"
+    },
+    "leads": []
+   }
+  },
+  {
+   "id": "H15",
+   "category": "unrelated",
+   "rationale": "Chat about a TV scene mentions drinks and asks a question, but proposes nothing.",
+   "raw": {
+    "instagram_h": [
+     {
+      "object": "instagram",
+      "entry": [
+       {
+        "id": "1",
+        "messaging": [
+         {
+          "sender": {
+           "id": "6240635187951180"
+          },
+          "timestamp": 1793023200000,
+          "message": {
+           "mid": "h15",
+           "text": "did you see the drinks scene in that show last night? wild, right?"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "instagram:h15": "not_a_lead"
+    },
+    "leads": []
+   }
+  },
+  {
+   "id": "H16",
+   "category": "unrelated",
+   "rationale": "Owner's own invite is outgoing (dropped); the reply declines, so there is nothing to answer.",
+   "raw": {
+    "imessage_h": [
+     {
+      "ROWID": 1,
+      "guid": "h16a",
+      "text": "lunch thursday at 1?",
+      "handle_id": 1,
+      "id": "+14165550188",
+      "service": "iMessage",
+      "date": 814712400000000000,
+      "date_read": 0,
+      "is_from_me": 1,
+      "is_read": 1,
+      "cache_roomnames": null,
+      "chat_identifier": "+14165550188"
+     },
+     {
+      "ROWID": 1,
+      "guid": "h16b",
+      "text": "can't, sorry! another time",
+      "handle_id": 1,
+      "id": "+14165550188",
+      "service": "iMessage",
+      "date": 814714200000000000,
+      "date_read": 0,
+      "is_from_me": 0,
+      "is_read": 1,
+      "cache_roomnames": null,
+      "chat_identifier": "+14165550188"
+     }
+    ]
+   },
+   "expect": {
+    "labels": {
+     "imessage:h16b": "not_a_lead"
+    },
+    "leads": []
+   }
+  }
+ ]
+}
