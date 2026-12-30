@@ -37,12 +37,22 @@ for (const [label, options] of sizes) {
   check(`${label}: no sideways scroll`, await noOverflow());
   if (label !== "narrow") await page.screenshot({ path: out(`release-${label}.png`) });
 
+  const opener = page.locator("[role=button][aria-expanded]").first();
+  const message = page.getByText(/ · Phone chat · /).first();
+  for (const key of ["Enter", "Space"]) {
+    await opener.focus();
+    await page.keyboard.press(key);
+    check(`${label}: ${key} opens a focused card`, (await opener.getAttribute("aria-expanded")) === "true" && (await message.isVisible()));
+    await page.keyboard.press(key);
+    check(`${label}: ${key} closes it`, (await opener.getAttribute("aria-expanded")) === "false");
+  }
   await press(page.getByText("Quibble Kitchen").first());
   check(`${label}: tapping a card shows its message`, await page.getByText(/Harriet Quill · Email · /).isVisible());
   await press(button("Yes"));
   await press(button("No"));
   check(`${label}: yes + no`, (await decisions()) === "Decisions (6)", await decisions());
-  await press(page.getByText(/Bin \(1\)/));
+  await page.getByRole("button", { name: /Bin \(1\)/ }).focus();
+  await page.keyboard.press("Enter");
   await press(button("Restore"));
   check(`${label}: restore`, (await decisions()) === "Decisions (7)", await decisions());
 
@@ -57,7 +67,7 @@ for (const [label, options] of sizes) {
   await press(button("Close"));
 
   await press(page.locator("button", { hasText: /^Decisions/ }));
-  await press(page.locator("button", { hasText: /Live demo/ }));
+  await press(page.locator("button", { hasText: /Play replay/ }));
   await press(page.locator("button[title=Speed]"));
   await press(page.locator("button[title=Speed]"));
   await page.waitForFunction(() => document.body.innerText.includes("📥 16"), null, { timeout: 20000 });

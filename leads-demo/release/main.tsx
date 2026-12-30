@@ -10,13 +10,13 @@ const RESULTS: [string, string, string][] = [
   ["Demo fixtures (the 16 messages shown)", "0 mismatches", "Rules were tuned on these. A regression check, not accuracy."],
   ["Development challenge, 18 cases", "5/18 before fixes, 18/18 now", "Fixes were written against these cases."],
   ["Second frozen set, 16 cases", "6/16 first run, 11/16 now", "Same author as the rules. Later runs are development retests."],
-  ["Separate-author set, 16 conversations", "0 of 11 appointments found", "The 5 non-appointments were correctly ignored (no false positives)."],
+  ["Wider appointment challenge: separate author, 16 conversations", "0 of 11 appointments found", "Bookings and appointments (dental, haircut, lessons and similar), wider than this social-invitation demo; none of the 11 was a social invitation. The 5 non-appointments were correctly ignored (no false positives)."],
 ];
 
 const banner = (
   <div style={{ ...wrap, paddingBottom: 0 }}>
-    <div style={{ background: "#FFF4D6", border: "1px solid #E5C466", borderRadius: 10, padding: "8px 10px" }}>
-      Invented data. A narrow social-invite demo that <b>found 0 of 11</b> appointments written by a separate author.{" "}
+    <div style={{ background: "#FFFFFF", border: "1px solid #D5DAE0", borderRadius: 10, padding: "8px 10px" }}>
+      Sample replay: invented social invitations and a few bookings become Yes/No cards for you to decide.{" "}
       <a href="#about">Results and limits</a>
     </div>
   </div>
@@ -42,7 +42,7 @@ const about = (
       </tbody>
     </table>
     <p>
-      These counts come from small hand-written sets. None supports a claim about real-world accuracy. A broader experimental
+      These counts come from small hand-written sets. No separate author has tested social invitations. None supports a claim about real-world accuracy. A broader experimental
       reader is separate research, does not generalise and is not included.
     </p>
     <h2 style={{ fontSize: 16, margin: "0 0 6px" }}>Scope and provenance</h2>

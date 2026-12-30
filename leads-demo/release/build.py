@@ -91,6 +91,20 @@ def neutral_channels(data: dict) -> dict:
     return data
 
 
+# Release-only edits to the page: the playback label (the input is recorded) and keyboard opening of cards and the Bin.
+PAGE_EDITS = [
+    ('"▶ Live demo"', '"▶ Play replay"'),
+    ('"Play the live demo"', '"Play replay"'),
+    ('<div style={{ flex: 1, minWidth: 0, fontSize: 17, lineHeight: "24px", color: C.ink }}>',
+     '''<div role="button" tabIndex={0} aria-expanded={open === l.id}
+              onClick={(e) => { if (e.detail === 0) setOpen(open === l.id ? "" : l.id); }}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(open === l.id ? "" : l.id); } }}
+              style={{ flex: 1, minWidth: 0, fontSize: 17, lineHeight: "24px", color: C.ink }}>'''),
+    ('onClick={() => setShowBin(true)}>',
+     'role="button" tabIndex={0} onClick={() => setShowBin(true)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setShowBin(true); } }}>'),
+]
+
+
 def build() -> None:
     source = ROOT / "data"
     with tempfile.TemporaryDirectory() as tmp:
@@ -112,6 +126,10 @@ def build() -> None:
     tsx, b = re.subn(r"^function Logo\(.*?^\}\n", lambda _m: LOGO, tsx, count=1, flags=re.M | re.S)
     if (a, b) != (1, 1):
         sys.exit("could not find BRAND/Logo in web/demo_page.tsx")
+    for old, new in PAGE_EDITS:
+        if tsx.count(old) != 1:
+            sys.exit("page edit target not found exactly once: " + old)
+        tsx = tsx.replace(old, new)
     out = DEMO / "release" / "generated" / "demo_page.tsx"
     out.parent.mkdir(exist_ok=True)
     out.write_text(tsx, encoding="utf-8", newline="\n")
