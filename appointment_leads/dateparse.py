@@ -30,8 +30,16 @@ RE_PART = re.compile(r"\b(morning|afternoon|evening)\b", re.I)
 RE_DOTTED = re.compile(r"(\d)\s*([ap])\.\s?m\b(\.(?!\s+(?:I|We|Let|Sorry|Thanks|See)\b))?", re.I)
 
 
+# Only wording that states a clock time: "at noon", "12 noon", "Thursday noon". Not "before noon" or a venue name.
+_DAY = r"(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|satur|sat|sun)(?:day)?|today|tonight|tomorrow)"
+RE_NOON = re.compile(r"(\bat\s+|@\s*|\baround\s+|\b" + _DAY + r"\s+(?:at\s+)?)?(\b12(?::00)?\s*)?\bnoon\b", re.I)
+RE_MIDNIGHT = re.compile(r"(?:(?:\bat\b|@|\baround\b|\bby\b|\bbefore\b|\bafter\b|\buntil\b|\btill\b|\b12(?::00)?|\b" + _DAY + r"\b)\s*midnight\b"
+                         r"|\bmidnight\s+(?:on\s+)?" + _DAY + r"\b)", re.I)
+
+
 def plain_meridiem(text: str) -> str:
-    return RE_DOTTED.sub(r"\g<1>\g<2>m", text)
+    text = RE_DOTTED.sub(r"\g<1>\g<2>m", text)
+    return RE_NOON.sub(lambda m: (m.group(1) or "") + "12:00pm" if m.group(1) or m.group(2) else m.group(0), text)
 
 
 @dataclass
@@ -88,6 +96,8 @@ def parse(text: str, sent: datetime, default_day: Optional[date] = None) -> When
     """`sent` must be aware and in the recipient's zone; the result is in that zone.
     `default_day` is used when the text gives no day (a new time for an existing plan)."""
     text = plain_meridiem(text)
+    if RE_MIDNIGHT.search(text):          # start or end of that day? never guess
+        return When(None, None, issue="midnight could mean the start or the end of that day")
     days, times = _days(text, sent.date()), _times(text)
     vague = RE_VAGUE.search(text)
     relative = [m.group(1).lower() for m in RE_RELATIVE.finditer(text)]
