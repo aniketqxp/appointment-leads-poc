@@ -1,7 +1,8 @@
-"""Scores the frozen set against the unmodified pipeline. `--record` writes results.json. Offline, stdlib only."""
+"""Scores the frozen set against the unmodified pipeline. results.json is the preserved first run; `--record-dev` writes dev_retest.json. Offline, stdlib only."""
 import hashlib, json, os, shutil, sys, tempfile
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -10,8 +11,8 @@ from appointment_leads.pipeline import Pipeline  # noqa: E402
 
 
 def load_frozen():
-    blob = open(os.path.join(HERE, "fixtures.json"), "rb").read().replace(b"\r\n", b"\n")
-    want = open(os.path.join(HERE, "FROZEN.sha256")).read().split()[0]
+    blob = Path(HERE, "fixtures.json").read_bytes().replace(b"\r\n", b"\n")
+    want = Path(HERE, "FROZEN.sha256").read_text().split()[0]
     got = hashlib.sha256(blob).hexdigest()
     if got != want:
         raise SystemExit(f"frozen fixtures changed: {got} != {want}")
@@ -92,7 +93,8 @@ if __name__ == "__main__":
         print(r["id"], r["category"], "PASS" if r["strict_pass"] else ("outcome-ok" if r["outcome_correct"] else "FAIL"))
         for d in r["diffs"]:
             print("    - " + d)
-    if "--record" in sys.argv:
-        with open(os.path.join(HERE, "results.json"), "w", encoding="utf-8", newline="\n") as f:
+    if "--record-dev" in sys.argv:    # results.json (first run) is never rewritten
+        out["label"] = "DEVELOPMENT retest: rules were changed after seeing this set. Not an independent evaluation."
+        with open(os.path.join(HERE, "dev_retest.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(out, f, indent=1, ensure_ascii=False)
             f.write("\n")

@@ -48,9 +48,33 @@ def _reply_header(lines: list[str], i: int) -> bool:
     return bool(re.match(r"^From:\s*\S", first) and i + 1 < len(lines) and re.match(r"^(Sent|Date):", lines[i + 1].strip()))
 
 
+FORWARD = re.compile(r"^(-{2,}\s*Forwarded message\s*-{2,}|Begin forwarded message:)$", re.I)
+# the sender's own words asking the owner to join what they forwarded
+JOIN_INVITE = re.compile(r"\b(want to (come|go|join)|wanna (come|go|join)|come with me|join (me|us)|go with me|"
+                         r"(are )?you in\?|interested in (coming|going|joining))", re.I)
+
+
 def strip_quoted(text: str) -> str:
-    out = []
+    """Drop quoted history. A forwarded block is kept (without its headers) only if the sender invites
+    the owner to it in their own words above it; reply history is never kept."""
     lines = text.splitlines()
+    mark = next((i for i, x in enumerate(lines) if FORWARD.match(x.strip())), None)
+    if mark is None:
+        return _unquoted(lines)
+    own = _unquoted(lines[:mark])
+    if not JOIN_INVITE.search(own):
+        return own
+    body = lines[mark + 1:]
+    while body and not body[0].strip():
+        body = body[1:]
+    if body and re.match(r"^(From|Date|Sent|Subject|To|Cc):", body[0].strip()):   # header block ends at a blank line
+        body = body[next((i for i, x in enumerate(body) if not x.strip()), len(body)):]
+    body = body[:next((i for i, x in enumerate(body) if FORWARD.match(x.strip())), len(body))]
+    return (own + "\n" + _unquoted(body)).strip()
+
+
+def _unquoted(lines: list[str]) -> str:
+    out = []
     for i, line in enumerate(lines):
         if _reply_header(lines, i) or line.startswith("-----Original"):
             break

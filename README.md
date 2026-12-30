@@ -99,6 +99,8 @@ The source icons are simple brand-coloured glyphs, not the official logos.
 
     python holdout/evaluate.py
 
+After that first run, two failures (forwarded invitations, proposed new times) were fixed. The set is now development data for those rules: `holdout/dev_retest.json` shows 8/16, which is **not** an independent result. A forwarded body is read only if the sender invites you to it above the "Forwarded message" marker. A cancel phrase with an explicit new day or time reschedules the open plan instead of cancelling it.
+
 ## Production integration notes
 
 | Source | How to receive | Notes |

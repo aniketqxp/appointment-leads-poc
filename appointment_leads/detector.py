@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Optional
 
+from .dateparse import When, parse
 from .schema import Message
 
 NOISE = [
@@ -20,6 +22,25 @@ NOISE = [
 ]
 CANCEL = r"raincheck|rain check|can't make it|have to cancel|need to cancel|so sorry"
 MOVE = r"\bmove (?:your|our|the)\b|\breschedule\b|\bpush (?:it|to)\b"
+
+
+PROPOSE = r"\b(?:could we|can we|could you do|can you do|how about|what about|shall we|(?:move|push) it to|reschedule (?:to|for))\b[^.?!]*"
+INSTEAD = r"[^.?!,;]*\binstead\b(?! of)"
+
+
+def alternative(text: str, sent: datetime) -> Optional[When]:
+    """The new day and/or time explicitly proposed in `text`, or None. Days being given up are ignored."""
+    low = text.lower()
+    m = re.search(PROPOSE, low) or re.search(INSTEAD, low)
+    if not m or re.search(r"\b(cancel|skip|raincheck|rain check|forget)\b", m.group(0)):
+        return None
+    clause = re.sub(r"\b(?:instead of|rather than|not)\s+\w+", "", m.group(0))
+    w = parse(clause, sent)
+    if w.hour is None:                       # bare hour: "make it 8", "do 9 instead"
+        h = re.search(r"\b(?:do|make it|to)\s+(1[0-2]|[1-9])\b(?![:\d])", clause)
+        if h:
+            w = When(w.day, int(h.group(1)) % 12 + 12.0)
+    return w if w.day or w.hour is not None else None
 
 
 @dataclass
@@ -62,6 +83,8 @@ def detect(msg: Message, contact: Optional[dict], place_kind: Optional[str], has
         if re.search(pat, text):
             return Detection("not_a_lead", why)
     if has_open_lead and re.search(CANCEL, text):
+        if alternative(msg.text, datetime.fromisoformat(msg.received_at)):
+            return Detection("reschedule", "cannot make it but proposes another time")
         return Detection("cancellation", "they called it off")
     act = next((a for pat, a in ACTIVITIES if re.search(pat, text)), None)
     if act is None and contact and contact.get("role") == "barber" and re.search(r"opening|slot|fit you in", text):

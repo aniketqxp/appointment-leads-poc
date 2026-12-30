@@ -2,14 +2,15 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from .adapters import TZ, load_raw_dir
 from .checks import check
 from .context import Context
-from .dateparse import parse
-from .detector import detect
+from .dateparse import When, parse
+from .detector import alternative, detect
 from .memory import Memory
 from .phrasing import question
 
@@ -33,6 +34,7 @@ class Pipeline:
         msgs = load_raw_dir(self.raw_dir, ctx.adapter_ctx())
         leads: dict[str, dict] = {}
         thread_lead: dict[str, str] = {}
+        thread_plan: dict[str, tuple] = {}      # thread -> (message, contact, detection, place id) behind its latest lead
         out_msgs = []
         for m in msgs:
             sent = datetime.fromisoformat(m.received_at).astimezone(TZ)   # real zone, so DST offsets are right
@@ -46,11 +48,26 @@ class Pipeline:
             kind = ctx.places[pid_text]["kind"] if pid_text else None
             det = detect(m, known, kind, tkey in thread_lead)
             lead_id = None
-            if det.label == "cancellation":
+            prev = leads.get(thread_lead.get(tkey, ""))
+            proposed = det.label == "reschedule" and det.activity is None    # new time for the pending plan
+            if proposed and prev["status"] != "open":
+                det = replace(det, label="cancellation", reason="they called it off")
+                proposed = False
+            if proposed:
+                lead_id = prev["id"]
+                first, who, plan, place = thread_plan[tkey]
+                new = alternative(m.text, sent)
+                old = datetime.fromisoformat(prev["start"]).astimezone(TZ) if prev["start"] else None
+                day = new.day or (old.date() if old else None)
+                hour = new.hour if new.hour is not None else (old.hour + old.minute / 60 if old else None)
+                leads[lead_id] = self._lead(lead_id, first, sent, who, replace(plan, label="reschedule"), place,
+                                            self._others(leads, lead_id), When(day, hour), prev["moves"])
+                if prev.get("unknown_sender"):
+                    leads[lead_id]["unknown_sender"] = True
+            elif det.label == "cancellation":
                 lead_id = thread_lead[tkey]
                 leads[lead_id]["status"] = "cancelled"
             elif det.label in ("new_request", "reschedule"):
-                prev = leads.get(thread_lead.get(tkey, ""))
                 if prev and prev["status"] == "open" and prev["activity"] == det.activity.key:
                     lead_id = prev["id"]                    # same plan restated or revised: update it
                 else:                                       # a different plan in this thread, or after a cancellation
@@ -59,9 +76,8 @@ class Pipeline:
                     while not lead_id or lead_id in leads:
                         lead_id, n = f"N{n:02d}", n + 1
                 thread_lead[tkey] = lead_id
-                others = [(f"your plan with {l['who'].split()[0]}", datetime.fromisoformat(l["start"]), datetime.fromisoformat(l["end"]))
-                          for k, l in leads.items() if k != lead_id and l["status"] == "open" and l["start"]]
-                leads[lead_id] = self._lead(lead_id, m, sent, contact, det, pid_text, others)
+                thread_plan[tkey] = (m, contact, det, pid_text)
+                leads[lead_id] = self._lead(lead_id, m, sent, contact, det, pid_text, self._others(leads, lead_id))
                 if not known:
                     leads[lead_id]["unknown_sender"] = True
             out_msgs.append({"key": f"{m.source}:{m.source_message_id}", "source": m.source, "who": m.sender_name,
@@ -71,16 +87,22 @@ class Pipeline:
                 "calendar": [{"id": e.id, "title": e.title, "emoji": e.emoji, "start": e.start.isoformat(),
                               "end": e.end.isoformat(), "place": ctx.places[e.place]["name"]} for e in ctx.events]}
 
-    def _lead(self, lead_id: str, m, sent: datetime, contact: dict, det, pid_text: Optional[str], others=()) -> dict:
+    @staticmethod
+    def _others(leads: dict, lead_id: str) -> list:
+        return [(f"your plan with {l['who'].split()[0]}", datetime.fromisoformat(l["start"]), datetime.fromisoformat(l["end"]))
+                for k, l in leads.items() if k != lead_id and l["status"] == "open" and l["start"]]
+
+    def _lead(self, lead_id: str, m, sent: datetime, contact: dict, det, pid_text: Optional[str], others=(),
+              when: Optional[When] = None, moves: Optional[str] = None) -> dict:
         ctx, act = self.ctx, det.activity
-        w = parse(m.text, sent)
+        w = when or parse(m.text, sent)
         start = datetime(w.day.year, w.day.month, w.day.day, tzinfo=TZ) + timedelta(hours=w.hour) \
             if w.day and w.hour is not None else None
         end = (start.astimezone(timezone.utc) + timedelta(minutes=act.minutes)).astimezone(TZ) if start else None
         pid = pid_text or (contact.get("place") if act.hosted or contact.get("role") else None)
         moved = None
-        if det.label == "reschedule":
-            moved = next((e for e in ctx.events if e.title == act.label), None)
+        if moves or (det.label == "reschedule" and when is None):
+            moved = next((e for e in ctx.events if e.title == (moves or act.label)), None)
         note = check(ctx, start, end, pid, act.service, ignore=moved.id if moved else None, others=others)
         if act.hosted:
             title = f"{act.label} at {contact['short']}'s"
