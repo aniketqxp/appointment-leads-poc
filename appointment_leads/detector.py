@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Optional
 
-from .dateparse import When, parse
+from .dateparse import When, parse, plain_meridiem
 from .schema import Message
 from .timezones import stated_zone
 
@@ -31,6 +31,7 @@ INSTEAD = r"[^.?!,;]*\binstead\b(?! of)"
 
 def alternative(text: str, sent: datetime, default_day: Optional[date] = None) -> Optional[When]:
     """The new day and/or time explicitly proposed in `text`, or None. Days being given up are ignored."""
+    text = plain_meridiem(text)        # the dots would otherwise cut the clause short
     low = text.lower()
     m = re.search(PROPOSE, low) or re.search(INSTEAD, low)
     if not m or re.search(r"\b(cancel|skip|raincheck|rain check|forget)\b", m.group(0)):

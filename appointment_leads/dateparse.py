@@ -26,6 +26,14 @@ RE_TIME = re.compile(
 RE_PART = re.compile(r"\b(morning|afternoon|evening)\b", re.I)
 
 
+# "a.m." / "p.m." after a number. The final dot is kept only where it also ends the sentence.
+RE_DOTTED = re.compile(r"(\d)\s*([ap])\.\s?m\b(\.(?!\s+(?:I|We|Let|Sorry|Thanks|See)\b))?", re.I)
+
+
+def plain_meridiem(text: str) -> str:
+    return RE_DOTTED.sub(r"\g<1>\g<2>m", text)
+
+
 @dataclass
 class When:
     day: Optional[date]
@@ -79,6 +87,7 @@ def _days(text: str, sent: date) -> list[tuple[int, date]]:
 def parse(text: str, sent: datetime, default_day: Optional[date] = None) -> When:
     """`sent` must be aware and in the recipient's zone; the result is in that zone.
     `default_day` is used when the text gives no day (a new time for an existing plan)."""
+    text = plain_meridiem(text)
     days, times = _days(text, sent.date()), _times(text)
     vague = RE_VAGUE.search(text)
     relative = [m.group(1).lower() for m in RE_RELATIVE.finditer(text)]
