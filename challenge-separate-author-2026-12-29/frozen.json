@@ -1,0 +1,73 @@
+{
+  "about": "Invented conversations. Recipient 'me' lives in Toronto (America/Toronto). All names and businesses are fictional. Expected values describe the state after the LAST message.",
+  "key_vocabulary": {
+    "genuine": "true if there is a real appointment plan, change or cancellation involving me",
+    "action": "create | reschedule | cancel | none",
+    "status": "confirmed | tentative | cancelled | none",
+    "time": "Toronto-local ISO 8601 of the appointment (new time for reschedule, cancelled time for cancel), or null if it should not be resolved to one instant",
+    "uncertain": "true if a careful system should ask a human to check before trusting it as a settled fact"
+  },
+  "conversations": [
+    {"id": "C01", "topic": "dental booking confirmed", "messages": [
+      {"from": "Lakeshore Dental", "at": "2027-01-05T09:02:00-05:00", "text": "Hi Priya, Lakeshore Dental here. We have you down for a cleaning on Thursday, January 14 at 10:20 a.m. Reply YES to confirm."},
+      {"from": "me", "at": "2027-01-05T09:30:00-05:00", "text": "YES"}],
+     "expected": {"genuine": true, "action": "create", "status": "confirmed", "time": "2027-01-14T10:20:00-05:00", "uncertain": false}},
+    {"id": "C02", "topic": "haircut moved", "messages": [
+      {"from": "Deshawn", "at": "2027-01-04T15:10:00-05:00", "text": "hey can we push your Friday cut to Saturday at 2:30? something came up"},
+      {"from": "me", "at": "2027-01-04T15:22:00-05:00", "text": "sure, sat 2:30 works"}],
+     "expected": {"genuine": true, "action": "reschedule", "status": "confirmed", "time": "2027-01-09T14:30:00-05:00", "uncertain": false}},
+    {"id": "C03", "topic": "client cancels physio", "messages": [
+      {"from": "Marta K", "at": "2027-01-12T20:41:00-05:00", "text": "So sorry, I have to cancel my 8:15 tomorrow morning, my kid has a fever. I'll rebook sometime next week."}],
+     "expected": {"genuine": true, "action": "cancel", "status": "cancelled", "time": "2027-01-13T08:15:00-05:00", "uncertain": false}},
+    {"id": "C04", "topic": "unaccepted proposal", "messages": [
+      {"from": "Tobias", "at": "2027-01-11T11:00:00-05:00", "text": "Could you do Tuesday the 19th around 4 for the tax sit-down?"},
+      {"from": "me", "at": "2027-01-11T11:45:00-05:00", "text": "Let me check my shift and get back to you"}],
+     "expected": {"genuine": true, "action": "create", "status": "tentative", "time": "2027-01-19T16:00:00-05:00", "uncertain": true}},
+    {"id": "C05", "topic": "vague social intention", "messages": [
+      {"from": "Ines", "at": "2027-01-06T18:00:00-05:00", "text": "We should really grab coffee sometime in February!"},
+      {"from": "me", "at": "2027-01-06T18:05:00-05:00", "text": "Totally, let's"}],
+     "expected": {"genuine": false, "action": "none", "status": "none", "time": null, "uncertain": false}},
+    {"id": "C06", "topic": "promotion", "messages": [
+      {"from": "GlowSpa", "at": "2027-01-07T12:00:00-05:00", "text": "FLASH SALE: Book your massage appointment by Friday 11:59pm and save 30%! Reply STOP to opt out."}],
+     "expected": {"genuine": false, "action": "none", "status": "none", "time": null, "uncertain": false}},
+    {"id": "C07", "topic": "after-visit recap", "messages": [
+      {"from": "Dr. Oyelaran's office", "at": "2027-01-15T09:00:00-05:00", "text": "Thanks for coming in yesterday at 3:00 PM. Your receipt for the visit is attached."}],
+     "expected": {"genuine": false, "action": "none", "status": "none", "time": null, "uncertain": false}},
+    {"id": "C08", "topic": "Pacific time call", "messages": [
+      {"from": "Rowan (Vancouver)", "at": "2027-01-13T14:00:00-05:00", "text": "Locking in our portfolio review call: Monday Jan 18 at 9am Pacific."},
+      {"from": "me", "at": "2027-01-13T14:20:00-05:00", "text": "Perfect, see you then."}],
+     "expected": {"genuine": true, "action": "create", "status": "confirmed", "time": "2027-01-18T12:00:00-05:00", "uncertain": false}},
+    {"id": "C09", "topic": "typo correction", "messages": [
+      {"from": "Parkdale Vet", "at": "2027-01-08T10:00:00-05:00", "text": "Biscuit's check-up is booked for Wednesday Jan 20 at 3:00."},
+      {"from": "Parkdale Vet", "at": "2027-01-08T10:03:00-05:00", "text": "Sorry, typo on our end. It's 3:40, not 3."},
+      {"from": "me", "at": "2027-01-08T10:30:00-05:00", "text": "Got it, thanks"}],
+     "expected": {"genuine": true, "action": "create", "status": "confirmed", "time": "2027-01-20T15:40:00-05:00", "uncertain": false}},
+    {"id": "C10", "topic": "weather-conditional visit", "messages": [
+      {"from": "Gurpreet Snow & Stone", "at": "2027-01-06T16:00:00-05:00", "text": "If the snow lets up we're still on for the walkway estimate Saturday 11am, otherwise I'll call you."}],
+     "expected": {"genuine": true, "action": "create", "status": "tentative", "time": "2027-01-09T11:00:00-05:00", "uncertain": true}},
+    {"id": "C11", "topic": "lesson moved across DST change", "messages": [
+      {"from": "Northgate Driving", "at": "2027-03-10T13:00:00-05:00", "text": "Your driving lesson has been moved from Sat Mar 13 to Sun Mar 14 at 9:00 AM."},
+      {"from": "me", "at": "2027-03-10T13:12:00-05:00", "text": "ok"}],
+     "expected": {"genuine": true, "action": "reschedule", "status": "confirmed", "time": "2027-03-14T09:00:00-04:00", "uncertain": false}},
+    {"id": "C12", "topic": "two options, no answer", "messages": [
+      {"from": "Farah", "at": "2027-01-07T19:00:00-05:00", "text": "For your fitting I can do Monday 1pm or Wednesday 5:30pm, which is better?"}],
+     "expected": {"genuine": true, "action": "create", "status": "tentative", "time": null, "uncertain": true}},
+    {"id": "C13", "topic": "appointment-like chatter", "messages": [
+      {"from": "Jules", "at": "2027-01-04T21:00:00-05:00", "text": "did you ever cancel your gym membership? mine charged me again on the 3rd at 9:00, so annoying"}],
+     "expected": {"genuine": false, "action": "none", "status": "none", "time": null, "uncertain": false}},
+    {"id": "C14", "topic": "cancellation retracted", "messages": [
+      {"from": "Mr. Abernathy", "at": "2027-01-13T08:00:00-05:00", "text": "I need to cancel our Friday 1pm piano lesson, sorry."},
+      {"from": "me", "at": "2027-01-13T08:10:00-05:00", "text": "No problem."},
+      {"from": "Mr. Abernathy", "at": "2027-01-13T12:30:00-05:00", "text": "Never mind, my meeting moved and I can make it after all. See you Friday at 1."},
+      {"from": "me", "at": "2027-01-13T12:35:00-05:00", "text": "Great!"}],
+     "expected": {"genuine": true, "action": "create", "status": "confirmed", "time": "2027-01-15T13:00:00-05:00", "uncertain": false}},
+    {"id": "C15", "topic": "running late", "messages": [
+      {"from": "Kenji", "at": "2027-01-14T17:40:00-05:00", "text": "Stuck on the Gardiner, running 15 min late for our 6:00. Be there at 6:15."},
+      {"from": "me", "at": "2027-01-14T17:42:00-05:00", "text": "No worries, see you at 6:15"}],
+     "expected": {"genuine": true, "action": "reschedule", "status": "confirmed", "time": "2027-01-14T18:15:00-05:00", "uncertain": false}},
+    {"id": "C16", "topic": "invitation declined", "messages": [
+      {"from": "Sunil", "at": "2027-01-11T09:00:00-05:00", "text": "Are you free Thursday at noon for the mortgage consult?"},
+      {"from": "me", "at": "2027-01-11T09:15:00-05:00", "text": "No, I can't do Thursday. This week is out completely."}],
+     "expected": {"genuine": false, "action": "none", "status": "none", "time": null, "uncertain": false}}
+  ]
+}

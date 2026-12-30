@@ -1,1 +1,5 @@
 holdout/fixtures.json text eol=lf
+# hash-frozen evidence: keep bytes as written
+challenge-separate-author-2026-12-29/* -text
+events_eval/*.json text eol=lf
+events_eval/probes.sha256 text eol=lf

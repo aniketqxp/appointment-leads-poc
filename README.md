@@ -110,6 +110,22 @@ After that first run, two failures (forwarded invitations, proposed new times) w
 
 `holdout/dev_retest_2.json` records 11/16 after these rules. It is development data, **not** an independent result; `results.json` (6/16) and `dev_retest.json` (8/16) are unchanged.
 
+## Scope, and the experimental candidate-event layer
+
+The app above is a **social-invite** demo: it recognises a short list of activities (plus haircut, dentist and teacher cases). "Appointment" in the intro should not be read as general appointment coverage. On a separately authored set of 16 appointment threads it found 0 of 11 real ones.
+
+`appointment_leads/events.py` is a separate experiment, not wired into the app. It reads booking, request, change, cancel, condition and reply wording plus a day or time, and marks each event tentative, confirmed, review_needed or cancelled. `confirmed` needs your own reply, which the app's adapters currently drop, so it cannot be plugged in as is.
+
+| Set (all development, not independent) | Result |
+| --- | --- |
+| Separate-author appointment threads | 11/11 detected, 14/16 fully correct |
+| 12 new probes, first run | 0/12 fully correct, 6 confident wrong |
+| 12 new probes, after two safety policies | 0/12 fully correct, 1 confident wrong |
+
+The probes show that the rules do not generalise to new wording. Broad appointment reading needs a different approach, such as a model or structured sources (calendar invites, booking-system messages) behind the same states and safety rules, with a fresh independent test.
+
+    python events_eval/evaluate.py
+
 ## Production integration notes
 
 | Source | How to receive | Notes |

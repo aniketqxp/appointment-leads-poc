@@ -1,0 +1,566 @@
+{
+ "label": "DEVELOPMENT: layer written after seeing every case. Not an independent evaluation.",
+ "social_scope": {
+  "original_fixtures": {
+   "expected": 9,
+   "found": 8,
+   "missed": 1,
+   "spurious": 0,
+   "time_right": 8,
+   "time_withheld": 0,
+   "time_wrong": 0,
+   "time_not_keyed": 0,
+   "cancel_right": 1,
+   "cancel_expected": 1,
+   "confident_wrong": 0,
+   "cases": 1
+  },
+  "challenge_18": {
+   "expected": 14,
+   "found": 12,
+   "missed": 2,
+   "spurious": 0,
+   "time_right": 8,
+   "time_withheld": 1,
+   "time_wrong": 0,
+   "time_not_keyed": 3,
+   "cancel_right": 1,
+   "cancel_expected": 2,
+   "confident_wrong": 0,
+   "cases": 18
+  },
+  "frozen_second_16": {
+   "expected": 11,
+   "found": 10,
+   "missed": 1,
+   "spurious": 1,
+   "time_right": 8,
+   "time_withheld": 2,
+   "time_wrong": 0,
+   "time_not_keyed": 0,
+   "cancel_right": 0,
+   "cancel_expected": 1,
+   "confident_wrong": 1,
+   "cases": 16
+  }
+ },
+ "appointment_scope": {
+  "separate_author_16": {
+   "cases": 16,
+   "detection": {
+    "TP": 11,
+    "FP": 1,
+    "FN": 0,
+    "TN": 4
+   },
+   "field_correct": {
+    "genuine": 15,
+    "action": 15,
+    "status": 14,
+    "time": 16,
+    "uncertain": 15
+   },
+   "all_fields_correct": 14,
+   "status_cautious": 1,
+   "confident_wrong": 0
+  },
+  "author_probes_12": {
+   "cases": 12,
+   "detection": {
+    "TP": 6,
+    "FP": 3,
+    "FN": 3,
+    "TN": 0
+   },
+   "field_correct": {
+    "genuine": 6,
+    "action": 5,
+    "status": 2,
+    "time": 3,
+    "uncertain": 8
+   },
+   "all_fields_correct": 0,
+   "status_cautious": 1,
+   "confident_wrong": 6
+  }
+ },
+ "appointment_cases": [
+  {
+   "id": "C01",
+   "topic": "dental booking confirmed",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-14T10:20:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "you accepted"
+  },
+  {
+   "id": "C02",
+   "topic": "haircut moved",
+   "got": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-01-09T14:30:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "you accepted"
+  },
+  {
+   "id": "C03",
+   "topic": "client cancels physio",
+   "got": {
+    "genuine": true,
+    "action": "cancel",
+    "status": "cancelled",
+    "time": "2027-01-13T08:15:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "they called it off"
+  },
+  {
+   "id": "C04",
+   "topic": "unaccepted proposal",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": "2027-01-19T16:00:00-05:00",
+    "uncertain": true
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "you have not committed"
+  },
+  {
+   "id": "C05",
+   "topic": "vague social intention",
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": ""
+  },
+  {
+   "id": "C06",
+   "topic": "promotion",
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": ""
+  },
+  {
+   "id": "C07",
+   "topic": "after-visit recap",
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": ""
+  },
+  {
+   "id": "C08",
+   "topic": "Pacific time call",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-18T12:00:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "stated as booked"
+  },
+  {
+   "id": "C09",
+   "topic": "typo correction",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-20T15:40:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "you accepted"
+  },
+  {
+   "id": "C10",
+   "topic": "weather-conditional visit",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": "2027-01-09T11:00:00-05:00",
+    "uncertain": true
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "conditional"
+  },
+  {
+   "id": "C11",
+   "topic": "lesson moved across DST change",
+   "got": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-03-14T09:00:00-04:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "stated as booked"
+  },
+  {
+   "id": "C12",
+   "topic": "two options, no answer",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "review_needed",
+    "time": null,
+    "uncertain": true
+   },
+   "wrong_fields": [
+    "status"
+   ],
+   "cautious_status": true,
+   "confident_wrong": false,
+   "reason": "more than one option offered"
+  },
+  {
+   "id": "C13",
+   "topic": "appointment-like chatter",
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": ""
+  },
+  {
+   "id": "C14",
+   "topic": "cancellation retracted",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-15T13:00:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "cancellation withdrawn"
+  },
+  {
+   "id": "C15",
+   "topic": "running late",
+   "got": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-01-14T18:15:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "you accepted"
+  },
+  {
+   "id": "C16",
+   "topic": "invitation declined",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "review_needed",
+    "time": null,
+    "uncertain": true
+   },
+   "wrong_fields": [
+    "genuine",
+    "action",
+    "status",
+    "uncertain"
+   ],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "you declined or countered"
+  }
+ ],
+ "probe_cases": [
+  {
+   "id": "P01",
+   "topic": "optometrist reservation",
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "genuine",
+    "action",
+    "status",
+    "time"
+   ],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": ""
+  },
+  {
+   "id": "P02",
+   "topic": "tutor slot accepted",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": "2027-02-03T16:00:00-05:00",
+    "uncertain": true
+   },
+   "wrong_fields": [
+    "status",
+    "uncertain"
+   ],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "asked or proposed, not accepted"
+  },
+  {
+   "id": "P03",
+   "topic": "mechanic drop-off",
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "genuine",
+    "action",
+    "status",
+    "time"
+   ],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": ""
+  },
+  {
+   "id": "P04",
+   "topic": "contractor scraps visit",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-04T11:00:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "action",
+    "status"
+   ],
+   "cautious_status": false,
+   "confident_wrong": true,
+   "reason": "stated as booked"
+  },
+  {
+   "id": "P05",
+   "topic": "time slides later",
+   "got": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-02-02T22:15:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "time"
+   ],
+   "cautious_status": false,
+   "confident_wrong": true,
+   "reason": "time changed"
+  },
+  {
+   "id": "P06",
+   "topic": "my own counter",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "review_needed",
+    "time": null,
+    "uncertain": true
+   },
+   "wrong_fields": [
+    "status"
+   ],
+   "cautious_status": true,
+   "confident_wrong": false,
+   "reason": "your reply names a different time"
+  },
+  {
+   "id": "P07",
+   "topic": "pencilled in",
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "genuine",
+    "action",
+    "status",
+    "time",
+    "uncertain"
+   ],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": ""
+  },
+  {
+   "id": "P08",
+   "topic": "full, waitlist",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-05T14:00:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "genuine",
+    "action",
+    "status",
+    "time"
+   ],
+   "cautious_status": false,
+   "confident_wrong": true,
+   "reason": "stated as booked"
+  },
+  {
+   "id": "P09",
+   "topic": "shop hours",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": "2027-02-07T09:00:00-05:00",
+    "uncertain": true
+   },
+   "wrong_fields": [
+    "genuine",
+    "action",
+    "status",
+    "time",
+    "uncertain"
+   ],
+   "cautious_status": false,
+   "confident_wrong": true,
+   "reason": "asked or proposed, not accepted"
+  },
+  {
+   "id": "P10",
+   "topic": "story about someone else",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-05T18:00:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "genuine",
+    "action",
+    "status",
+    "time"
+   ],
+   "cautious_status": false,
+   "confident_wrong": true,
+   "reason": "stated as booked"
+  },
+  {
+   "id": "P11",
+   "topic": "24 hour clock",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "review_needed",
+    "time": null,
+    "uncertain": true
+   },
+   "wrong_fields": [
+    "status",
+    "time",
+    "uncertain"
+   ],
+   "cautious_status": false,
+   "confident_wrong": false,
+   "reason": "no single day and time"
+  },
+  {
+   "id": "P12",
+   "topic": "next weekday",
+   "got": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-05T15:00:00-05:00",
+    "uncertain": false
+   },
+   "wrong_fields": [
+    "time"
+   ],
+   "cautious_status": false,
+   "confident_wrong": true,
+   "reason": "stated as booked"
+  }
+ ]
+}

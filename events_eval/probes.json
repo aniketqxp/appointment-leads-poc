@@ -1,0 +1,246 @@
+{
+ "about": "Invented probes, written by the layer's author AFTER the rules. Frozen before first run.",
+ "conversations": [
+  {
+   "id": "P01",
+   "topic": "optometrist reservation",
+   "messages": [
+    {
+     "from": "Bayview Optical",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "Your eye exam is reserved: February 9, 2:15pm."
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-09T14:15:00-05:00",
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P02",
+   "topic": "tutor slot accepted",
+   "messages": [
+    {
+     "from": "Noor",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "I've got Wednesday at 4pm open for the tutoring session. Want it?"
+    },
+    {
+     "from": "me",
+     "at": "2027-02-01T10:30:00-05:00",
+     "text": "Deal."
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-03T16:00:00-05:00",
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P03",
+   "topic": "mechanic drop-off",
+   "messages": [
+    {
+     "from": "Carlo",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "Bring the car in Friday 8:00am and we'll do the brakes."
+    },
+    {
+     "from": "me",
+     "at": "2027-02-01T10:30:00-05:00",
+     "text": "Will do"
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-05T08:00:00-05:00",
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P04",
+   "topic": "contractor scraps visit",
+   "messages": [
+    {
+     "from": "Ana",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "You're booked for Thursday at 11am for the quote."
+    },
+    {
+     "from": "Ana",
+     "at": "2027-02-01T11:00:00-05:00",
+     "text": "Have to scrap Thursday, truck broke down."
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "cancel",
+    "status": "cancelled",
+    "time": "2027-02-04T11:00:00-05:00",
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P05",
+   "topic": "time slides later",
+   "messages": [
+    {
+     "from": "Dr. Imani's desk",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "Booked you in Tuesday at 9:30am."
+    },
+    {
+     "from": "Dr. Imani's desk",
+     "at": "2027-02-01T11:00:00-05:00",
+     "text": "The doctor is delayed, we'll see you at 10:15 instead."
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-02-02T10:15:00-05:00",
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P06",
+   "topic": "my own counter",
+   "messages": [
+    {
+     "from": "Luis",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "Can you come by Monday at 3pm for the estimate?"
+    },
+    {
+     "from": "me",
+     "at": "2027-02-01T10:30:00-05:00",
+     "text": "Would 5pm work instead?"
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": null,
+    "uncertain": true
+   }
+  },
+  {
+   "id": "P07",
+   "topic": "pencilled in",
+   "messages": [
+    {
+     "from": "Studio North",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "I've pencilled you in for Saturday 1pm, will confirm later."
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": "2027-02-06T13:00:00-05:00",
+    "uncertain": true
+   }
+  },
+  {
+   "id": "P08",
+   "topic": "full, waitlist",
+   "messages": [
+    {
+     "from": "Clinic",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "Sorry, we are fully booked Friday at 2pm. You're on the waitlist."
+    }
+   ],
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P09",
+   "topic": "shop hours",
+   "messages": [
+    {
+     "from": "Corner Bakery",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "We're now open Sunday from 9am. Come see us?"
+    }
+   ],
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P10",
+   "topic": "story about someone else",
+   "messages": [
+    {
+     "from": "Jo",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "My sister finally scheduled her wedding tasting for Friday at 6pm, can you believe it?"
+    }
+   ],
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P11",
+   "topic": "24 hour clock",
+   "messages": [
+    {
+     "from": "Elif",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "Confirmed for 4 February at 17:30."
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-04T17:30:00-05:00",
+    "uncertain": false
+   }
+  },
+  {
+   "id": "P12",
+   "topic": "next weekday",
+   "messages": [
+    {
+     "from": "Sam",
+     "at": "2027-02-01T10:00:00-05:00",
+     "text": "Your massage is booked for next Friday at 3pm."
+    }
+   ],
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-02-12T15:00:00-05:00",
+    "uncertain": false
+   }
+  }
+ ]
+}

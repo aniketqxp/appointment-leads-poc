@@ -1,0 +1,815 @@
+{
+ "summary": {
+  "conversations": 16,
+  "fixtures_sha256": "6df306e19453801b2f35dc066ef325432839b4bd7642c4dc3f01efc74744852d",
+  "detection": {
+   "TP": 0,
+   "FP": 0,
+   "FN": 11,
+   "TN": 5
+  },
+  "field_correct_all": {
+   "genuine": 5,
+   "action": 5,
+   "status": 5,
+   "time": 6,
+   "uncertain": 13
+  },
+  "status_unrepresented": 0,
+  "no_scored_errors": 5,
+  "fully_correct_including_status": 5
+ },
+ "cases": [
+  {
+   "id": "C01",
+   "topic": "dental booking confirmed",
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-14T10:20:00-05:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "create",
+     "got": "none"
+    },
+    "status": {
+     "expected": "confirmed",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-14T10:20:00-05:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "mentions a plan but asks nothing"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-14",
+     "hour": 22.333333333333332,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "topic": "haircut moved",
+   "expected": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-01-09T14:30:00-05:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "reschedule",
+     "got": "none"
+    },
+    "status": {
+     "expected": "confirmed",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-09T14:30:00-05:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-09",
+     "hour": 14.5,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "topic": "client cancels physio",
+   "expected": {
+    "genuine": true,
+    "action": "cancel",
+    "status": "cancelled",
+    "time": "2027-01-13T08:15:00-05:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "cancel",
+     "got": "none"
+    },
+    "status": {
+     "expected": "cancelled",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-13T08:15:00-05:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-13",
+     "hour": 8.25,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "topic": "unaccepted proposal",
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": "2027-01-19T16:00:00-05:00",
+    "uncertain": true
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "create",
+     "got": "none"
+    },
+    "status": {
+     "expected": "tentative",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-19T16:00:00-05:00",
+     "got": null
+    },
+    "uncertain": {
+     "expected": true,
+     "got": false
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-12",
+     "hour": 16.0,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "topic": "vague social intention",
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {},
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "None",
+     "hour": null,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "topic": "promotion",
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {},
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "promo"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-08",
+     "hour": 23.983333333333334,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "topic": "after-visit recap",
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {},
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "receipt"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "None",
+     "hour": 15.0,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "topic": "Pacific time call",
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-18T12:00:00-05:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "create",
+     "got": "none"
+    },
+    "status": {
+     "expected": "confirmed",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-18T12:00:00-05:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-18",
+     "hour": 12.0,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "topic": "typo correction",
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-20T15:40:00-05:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "create",
+     "got": "none"
+    },
+    "status": {
+     "expected": "confirmed",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-20T15:40:00-05:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ],
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-13",
+     "hour": 15.0,
+     "vague": null,
+     "issue": null
+    },
+    {
+     "day": "None",
+     "hour": 15.666666666666666,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "topic": "weather-conditional visit",
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": "2027-01-09T11:00:00-05:00",
+    "uncertain": true
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "create",
+     "got": "none"
+    },
+    "status": {
+     "expected": "tentative",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-09T11:00:00-05:00",
+     "got": null
+    },
+    "uncertain": {
+     "expected": true,
+     "got": false
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-09",
+     "hour": 11.0,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "topic": "lesson moved across DST change",
+   "expected": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-03-14T09:00:00-04:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "reschedule",
+     "got": "none"
+    },
+    "status": {
+     "expected": "confirmed",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-03-14T09:00:00-04:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-03-14",
+     "hour": 9.0,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "topic": "two options, no answer",
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "tentative",
+    "time": null,
+    "uncertain": true
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "create",
+     "got": "none"
+    },
+    "status": {
+     "expected": "tentative",
+     "got": "none"
+    },
+    "uncertain": {
+     "expected": true,
+     "got": false
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-13",
+     "hour": 17.5,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "topic": "appointment-like chatter",
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {},
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "None",
+     "hour": 21.0,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "topic": "cancellation retracted",
+   "expected": {
+    "genuine": true,
+    "action": "create",
+    "status": "confirmed",
+    "time": "2027-01-15T13:00:00-05:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "create",
+     "got": "none"
+    },
+    "status": {
+     "expected": "confirmed",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-15T13:00:00-05:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ],
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-15",
+     "hour": 13.0,
+     "vague": null,
+     "issue": null
+    },
+    {
+     "day": "2027-01-15",
+     "hour": 13.0,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "topic": "running late",
+   "expected": {
+    "genuine": true,
+    "action": "reschedule",
+    "status": "confirmed",
+    "time": "2027-01-14T18:15:00-05:00",
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {
+    "genuine": {
+     "expected": true,
+     "got": false
+    },
+    "action": {
+     "expected": "reschedule",
+     "got": "none"
+    },
+    "status": {
+     "expected": "confirmed",
+     "got": "none"
+    },
+    "time": {
+     "expected": "2027-01-14T18:15:00-05:00",
+     "got": null
+    }
+   },
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "None",
+     "hour": 18.25,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "topic": "invitation declined",
+   "expected": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "got": {
+    "genuine": false,
+    "action": "none",
+    "status": "none",
+    "time": null,
+    "uncertain": false
+   },
+   "status_unrepresented": false,
+   "errors": {},
+   "leads": 0,
+   "message_labels": [
+    [
+     "not_a_lead",
+     "small talk, no plan"
+    ]
+   ],
+   "time_issue": [],
+   "parse_only_diagnostic": [
+    {
+     "day": "2027-01-14",
+     "hour": null,
+     "vague": null,
+     "issue": null
+    }
+   ]
+  }
+ ]
+}
