@@ -93,6 +93,12 @@ The source icons are simple brand-coloured glyphs, not the official logos.
 - Quoted replies (including wrapped "On ... wrote:" and Outlook forward blocks) and Gmail DRAFT/SENT items are ignored.
 - An ask from someone not in contacts still becomes a lead, flagged `unknown_sender`; the owner decides Yes or No.
 
+## Frozen second set
+
+`holdout/` holds 16 more invented conversations whose answer key was hashed and committed before the pipeline ran on them. At `a8de1be` rules: 6/16 correct (`holdout/results.json`). It was written by the same agent that wrote the last fixes, so it is **not** an independent generalization test. Do not tune on it; if you do, stop calling it frozen.
+
+    python holdout/evaluate.py
+
 ## Production integration notes
 
 | Source | How to receive | Notes |
