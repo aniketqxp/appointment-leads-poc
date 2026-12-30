@@ -101,6 +101,15 @@ The source icons are simple brand-coloured glyphs, not the official logos.
 
 After that first run, two failures (forwarded invitations, proposed new times) were fixed. The set is now development data for those rules: `holdout/dev_retest.json` shows 8/16, which is **not** an independent result. A forwarded body is read only if the sender invites you to it above the "Forwarded message" marker. A cancel phrase with an explicit new day or time reschedules the open plan instead of cancelling it.
 
+## Time interpretation
+
+- Relative days (today, tonight, tomorrow, day after tomorrow) count from the message timestamp, seen in the recipient zone (`timezone` in `data/context/preferences.json`).
+- Converted zones: Pacific, Mountain, Central, Eastern, UTC/GMT, BST and London, plus the city names listed in `appointment_leads/timezones.py`. Conversion uses `zoneinfo` for the event date.
+- Left unresolved (`start: null`, with `time_issue`): other or numeric-offset zones, "my time", a supported place with no "time" after "in" ("3pm in London"), two zones, a zone with no date, a skipped or repeated DST clock time, an abbreviation that contradicts DST ("PST" in summer), and "tomorrow" sent before 4 AM.
+- Not covered: places missing from the list are still read as local; abbreviated months ("Nov 3") and ordinals ("the 14th") are not parsed; a new time is applied only when the message also uses a recognised cancel or move phrase.
+
+`holdout/dev_retest_2.json` records 11/16 after these rules. It is development data, **not** an independent result; `results.json` (6/16) and `dev_retest.json` (8/16) are unchanged.
+
 ## Production integration notes
 
 | Source | How to receive | Notes |

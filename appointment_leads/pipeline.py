@@ -5,8 +5,9 @@ import re
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Optional
+from zoneinfo import ZoneInfo
 
-from .adapters import TZ, load_raw_dir
+from .adapters import load_raw_dir
 from .checks import check
 from .context import Context
 from .dateparse import When, parse
@@ -26,6 +27,7 @@ def occasion_of(text: str, contact: dict) -> Optional[str]:
 class Pipeline:
     def __init__(self, data_dir: str):
         self.ctx = Context(data_dir)
+        self.tz = ZoneInfo(self.ctx.prefs["timezone"])     # the recipient's zone
         self.memory = Memory(data_dir)
         self.raw_dir = f"{data_dir}/raw"
 
@@ -37,7 +39,7 @@ class Pipeline:
         thread_plan: dict[str, tuple] = {}      # thread -> (message, contact, detection, place id) behind its latest lead
         out_msgs = []
         for m in msgs:
-            sent = datetime.fromisoformat(m.received_at).astimezone(TZ)   # real zone, so DST offsets are right
+            sent = datetime.fromisoformat(m.received_at).astimezone(self.tz)   # real zone, so DST offsets are right
             known = ctx.contact(m.sender_name, m.sender_handle)
             # Policy: an ask from someone not in contacts is still shown (the owner decides Yes/No),
             # flagged unknown_sender, rather than silently dropped.
@@ -56,12 +58,14 @@ class Pipeline:
             if proposed:
                 lead_id = prev["id"]
                 first, who, plan, place = thread_plan[tkey]
-                new = alternative(m.text, sent)
-                old = datetime.fromisoformat(prev["start"]).astimezone(TZ) if prev["start"] else None
+                old = datetime.fromisoformat(prev["start"]).astimezone(self.tz) if prev["start"] else None
+                new = alternative(m.text, sent, old.date() if old else None)
                 day = new.day or (old.date() if old else None)
                 hour = new.hour if new.hour is not None else (old.hour + old.minute / 60 if old else None)
+                if new.issue:                       # never fall back to the old time for an unclear new one
+                    day = hour = None
                 leads[lead_id] = self._lead(lead_id, first, sent, who, replace(plan, label="reschedule"), place,
-                                            self._others(leads, lead_id), When(day, hour), prev["moves"])
+                                            self._others(leads, lead_id), When(day, hour, issue=new.issue), prev["moves"])
                 if prev.get("unknown_sender"):
                     leads[lead_id]["unknown_sender"] = True
             elif det.label == "cancellation":
@@ -95,6 +99,7 @@ class Pipeline:
     def _lead(self, lead_id: str, m, sent: datetime, contact: dict, det, pid_text: Optional[str], others=(),
               when: Optional[When] = None, moves: Optional[str] = None) -> dict:
         ctx, act = self.ctx, det.activity
+        TZ = self.tz
         w = when or parse(m.text, sent)
         start = datetime(w.day.year, w.day.month, w.day.day, tzinfo=TZ) + timedelta(hours=w.hour) \
             if w.day and w.hour is not None else None
@@ -112,12 +117,17 @@ class Pipeline:
             title = f"{act.label} with {contact['short']}"
         q = question(act, contact, start, ctx.now, w.vague, ctx.places.get(pid) if pid else None, note,
                      occasion_of(m.text, contact), moved.start if moved else None)
-        return {"id": lead_id, "who": contact["name"], "source": m.source, "type": det.label, "status": "open",
+        if w.issue:
+            q = q.replace("at some point", "at a time to confirm").replace(", no day picked yet", f" ({w.issue})")
+        lead = {"id": lead_id, "who": contact["name"], "source": m.source, "type": det.label, "status": "open",
                 "activity": act.key, "emoji": act.emoji, "title": title, "question": q,
                 "start": start.isoformat() if start else None, "end": end.isoformat() if end else None,
                 "when_text": w.vague, "place": ctx.places[pid]["name"] if pid else None,
                 "moves": moved.title if moved else None, "note": note.kind if note else None,
                 "history": self.memory.summary(contact["name"])}
+        if w.issue:
+            lead["time_issue"] = w.issue
+        return lead
 
 
 def evaluate(result: dict, truth: dict) -> list[str]:

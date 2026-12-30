@@ -7,11 +7,12 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
 
 from .dateparse import When, parse
 from .schema import Message
+from .timezones import stated_zone
 
 NOISE = [
     (r"\d+% off|\bsale\b|promo code|members get", "promo"),
@@ -28,19 +29,21 @@ PROPOSE = r"\b(?:could we|can we|could you do|can you do|how about|what about|sh
 INSTEAD = r"[^.?!,;]*\binstead\b(?! of)"
 
 
-def alternative(text: str, sent: datetime) -> Optional[When]:
+def alternative(text: str, sent: datetime, default_day: Optional[date] = None) -> Optional[When]:
     """The new day and/or time explicitly proposed in `text`, or None. Days being given up are ignored."""
     low = text.lower()
     m = re.search(PROPOSE, low) or re.search(INSTEAD, low)
     if not m or re.search(r"\b(cancel|skip|raincheck|rain check|forget)\b", m.group(0)):
         return None
     clause = re.sub(r"\b(?:instead of|rather than|not)\s+\w+", "", m.group(0))
-    w = parse(clause, sent)
-    if w.hour is None:                       # bare hour: "make it 8", "do 9 instead"
+    w = parse(clause, sent, default_day)
+    if w.hour is None and not w.issue:                       # bare hour: "make it 8", "do 9 instead"
         h = re.search(r"\b(?:do|make it|to)\s+(1[0-2]|[1-9])\b(?![:\d])", clause)
-        if h:
+        if h and any(stated_zone(text)):
+            w = When(None, None, issue="a time zone was stated with a bare hour")
+        elif h:
             w = When(w.day, int(h.group(1)) % 12 + 12.0)
-    return w if w.day or w.hour is not None else None
+    return w if w.issue or w.day or w.hour is not None else None
 
 
 @dataclass

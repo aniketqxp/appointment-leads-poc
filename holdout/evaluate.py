@@ -1,4 +1,4 @@
-"""Scores the frozen set against the unmodified pipeline. results.json is the preserved first run; `--record-dev` writes dev_retest.json. Offline, stdlib only."""
+"""Scores the frozen set against the unmodified pipeline. results.json is the preserved first run; `--record-dev` writes dev_retest_2.json. Offline, stdlib only."""
 import hashlib, json, os, shutil, sys, tempfile
 from collections import Counter
 from datetime import datetime
@@ -95,6 +95,6 @@ if __name__ == "__main__":
             print("    - " + d)
     if "--record-dev" in sys.argv:    # results.json (first run) is never rewritten
         out["label"] = "DEVELOPMENT retest: rules were changed after seeing this set. Not an independent evaluation."
-        with open(os.path.join(HERE, "dev_retest.json"), "w", encoding="utf-8", newline="\n") as f:
+        with open(os.path.join(HERE, "dev_retest_2.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(out, f, indent=1, ensure_ascii=False)
             f.write("\n")

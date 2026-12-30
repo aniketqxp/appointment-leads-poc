@@ -1,0 +1,568 @@
+{
+ "disclaimer": "Authored by the same agent that wrote the last fixes, with knowledge of the rules. Not independent generalization.",
+ "fixtures_sha256": "71fedf1dc9bcc52ad85db6d2b0a3894123568d2b033731afca994ad5006daa30",
+ "summary": {
+  "cases": 16,
+  "strict_pass": 11,
+  "outcome_correct": 11,
+  "messages": 20,
+  "label_confusion": {
+   "cancellation -> not_a_lead": 1,
+   "new_request -> new_request": 10,
+   "new_request -> not_a_lead": 1,
+   "not_a_lead -> new_request": 2,
+   "not_a_lead -> not_a_lead": 4,
+   "reschedule -> not_a_lead": 1,
+   "reschedule -> reschedule": 1
+  },
+  "actionable_binary": {
+   "TP": 11,
+   "FP": 2,
+   "FN": 3,
+   "TN": 4
+  },
+  "leads": {
+   "matched": 10,
+   "missed": 1,
+   "spurious": 2
+  },
+  "matched_lead_fields_correct_of": {
+   "start": [
+    9,
+    10
+   ],
+   "status": [
+    9,
+    10
+   ],
+   "note": [
+    2,
+    2
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "H01",
+   "category": "ambiguous",
+   "expected": {
+    "labels": {
+     "whatsapp:wamid.h01": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": null,
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "whatsapp:wamid.h01": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": null,
+      "status": "open",
+      "note": null,
+      "title": "Dinner with Nadia"
+     }
+    ]
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H02",
+   "category": "ambiguous",
+   "expected": {
+    "labels": {
+     "discord:h02": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Rosa Quintero",
+      "start": null,
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "discord:h02": "not_a_lead"
+    },
+    "leads": []
+   },
+   "outcome_correct": false,
+   "strict_pass": false,
+   "diffs": [
+    "label discord:h02: expected new_request, got not_a_lead",
+    "missed lead: Rosa Quintero None open"
+   ],
+   "missed": 1,
+   "spurious": 0
+  },
+  {
+   "id": "H03",
+   "category": "ambiguous",
+   "expected": {
+    "labels": {
+     "outlook:h03": "not_a_lead"
+    },
+    "leads": []
+   },
+   "actual": {
+    "labels": {
+     "outlook:h03": "not_a_lead"
+    },
+    "leads": []
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H04",
+   "category": "forwarded",
+   "expected": {
+    "labels": {
+     "gmail:h04": "not_a_lead"
+    },
+    "leads": []
+   },
+   "actual": {
+    "labels": {
+     "gmail:h04": "not_a_lead"
+    },
+    "leads": []
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H05",
+   "category": "forwarded",
+   "expected": {
+    "labels": {
+     "gmail:h05": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Maya Lindgren",
+      "start": "2026-10-30T19:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "gmail:h05": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Maya Lindgren",
+      "start": "2026-10-30T19:00:00-04:00",
+      "status": "open",
+      "note": "overlap",
+      "title": "Dinner with Maya"
+     }
+    ]
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H06",
+   "category": "time_zone",
+   "expected": {
+    "labels": {
+     "gmail:h06": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Ines Valcourt",
+      "start": "2026-10-28T20:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "gmail:h06": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Ines Valcourt",
+      "start": "2026-10-28T20:00:00-04:00",
+      "status": "open",
+      "note": null,
+      "title": "Dinner with Ines"
+     }
+    ]
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H07",
+   "category": "time_zone",
+   "expected": {
+    "labels": {
+     "whatsapp:wamid.h07": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Callum Reyes",
+      "start": "2026-10-29T17:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "whatsapp:wamid.h07": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Callum Reyes",
+      "start": "2026-10-29T17:00:00-04:00",
+      "status": "open",
+      "note": "overlap",
+      "title": "Drinks with Callum"
+     }
+    ]
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H08",
+   "category": "time_zone",
+   "expected": {
+    "labels": {
+     "outlook:h08": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Harriet Quill",
+      "start": "2026-10-27T21:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "outlook:h08": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Harriet Quill",
+      "start": "2026-10-27T21:00:00-04:00",
+      "status": "open",
+      "note": null,
+      "title": "Dinner with Harriet"
+     }
+    ]
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H09",
+   "category": "cancellation",
+   "expected": {
+    "labels": {
+     "discord:h09a": "new_request",
+     "discord:h09b": "cancellation"
+    },
+    "leads": [
+     {
+      "who": "Juno Park",
+      "start": "2026-10-30T21:00:00-04:00",
+      "status": "cancelled"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "discord:h09a": "new_request",
+     "discord:h09b": "not_a_lead"
+    },
+    "leads": [
+     {
+      "who": "Juno Park",
+      "start": "2026-10-30T21:00:00-04:00",
+      "status": "open",
+      "note": "overlap",
+      "title": "Pub trivia with Juno"
+     }
+    ]
+   },
+   "outcome_correct": false,
+   "strict_pass": false,
+   "diffs": [
+    "label discord:h09b: expected cancellation, got not_a_lead",
+    "lead Juno Park.status: expected cancelled, got open"
+   ],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H10",
+   "category": "rebook",
+   "expected": {
+    "labels": {
+     "whatsapp:wamid.h10a": "new_request",
+     "whatsapp:wamid.h10b": "reschedule"
+    },
+    "leads": [
+     {
+      "who": "Owen Takeda",
+      "start": "2026-10-29T20:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "whatsapp:wamid.h10a": "new_request",
+     "whatsapp:wamid.h10b": "reschedule"
+    },
+    "leads": [
+     {
+      "who": "Owen Takeda",
+      "start": "2026-10-29T20:00:00-04:00",
+      "status": "open",
+      "note": null,
+      "title": "Drinks with Owen"
+     }
+    ]
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H11",
+   "category": "thread_conflict",
+   "expected": {
+    "labels": {
+     "whatsapp:wamid.h11a": "new_request",
+     "whatsapp:wamid.h11b": "reschedule"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": "2026-10-30T20:00:00-04:00",
+      "status": "open"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "whatsapp:wamid.h11a": "new_request",
+     "whatsapp:wamid.h11b": "not_a_lead"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": "2026-10-30T18:00:00-04:00",
+      "status": "open",
+      "note": null,
+      "title": "Dinner with Nadia"
+     }
+    ]
+   },
+   "outcome_correct": false,
+   "strict_pass": false,
+   "diffs": [
+    "label whatsapp:wamid.h11b: expected reschedule, got not_a_lead",
+    "lead Nadia Ferreira.start: expected 2026-10-30T20:00:00-04:00, got 2026-10-30T18:00:00-04:00"
+   ],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H12",
+   "category": "thread_conflict",
+   "expected": {
+    "labels": {
+     "whatsapp:wamid.h12a": "new_request",
+     "whatsapp:wamid.h12b": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": "2026-10-27T19:00:00-04:00",
+      "status": "open",
+      "note": "overlap"
+     },
+     {
+      "who": "Mom",
+      "start": "2026-10-27T19:00:00-04:00",
+      "status": "open",
+      "note": "overlap"
+     }
+    ]
+   },
+   "actual": {
+    "labels": {
+     "whatsapp:wamid.h12a": "new_request",
+     "whatsapp:wamid.h12b": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Nadia Ferreira",
+      "start": "2026-10-27T19:00:00-04:00",
+      "status": "open",
+      "note": "overlap",
+      "title": "Drinks with Nadia"
+     },
+     {
+      "who": "Mom",
+      "start": "2026-10-27T19:00:00-04:00",
+      "status": "open",
+      "note": "overlap",
+      "title": "Dinner with Mom"
+     }
+    ]
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H13",
+   "category": "unrelated",
+   "expected": {
+    "labels": {
+     "whatsapp:wamid.h13": "not_a_lead"
+    },
+    "leads": []
+   },
+   "actual": {
+    "labels": {
+     "whatsapp:wamid.h13": "not_a_lead"
+    },
+    "leads": []
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  },
+  {
+   "id": "H14",
+   "category": "unrelated",
+   "expected": {
+    "labels": {
+     "gmail:h14": "not_a_lead"
+    },
+    "leads": []
+   },
+   "actual": {
+    "labels": {
+     "gmail:h14": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Juniper Table",
+      "start": null,
+      "status": "open",
+      "note": null,
+      "title": "Dinner with Juniper"
+     }
+    ]
+   },
+   "outcome_correct": false,
+   "strict_pass": false,
+   "diffs": [
+    "label gmail:h14: expected not_a_lead, got new_request",
+    "spurious lead: Juniper Table Dinner with Juniper None open"
+   ],
+   "missed": 0,
+   "spurious": 1
+  },
+  {
+   "id": "H15",
+   "category": "unrelated",
+   "expected": {
+    "labels": {
+     "instagram:h15": "not_a_lead"
+    },
+    "leads": []
+   },
+   "actual": {
+    "labels": {
+     "instagram:h15": "new_request"
+    },
+    "leads": [
+     {
+      "who": "Luna Marchetti",
+      "start": null,
+      "status": "open",
+      "note": null,
+      "title": "Drinks with Luna"
+     }
+    ]
+   },
+   "outcome_correct": false,
+   "strict_pass": false,
+   "diffs": [
+    "label instagram:h15: expected not_a_lead, got new_request",
+    "spurious lead: Luna Marchetti Drinks with Luna None open"
+   ],
+   "missed": 0,
+   "spurious": 1
+  },
+  {
+   "id": "H16",
+   "category": "unrelated",
+   "expected": {
+    "labels": {
+     "imessage:h16b": "not_a_lead"
+    },
+    "leads": []
+   },
+   "actual": {
+    "labels": {
+     "imessage:h16b": "not_a_lead"
+    },
+    "leads": []
+   },
+   "outcome_correct": true,
+   "strict_pass": true,
+   "diffs": [],
+   "missed": 0,
+   "spurious": 0
+  }
+ ],
+ "label": "DEVELOPMENT retest: rules were changed after seeing this set. Not an independent evaluation."
+}
