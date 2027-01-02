@@ -134,6 +134,10 @@ The probes show that the rules do not generalise to new wording. Broad appointme
 
     python events_eval/evaluate.py
 
+### Structured invite lane (experimental)
+
+`structured_events` in `appointment_leads/events.py` is a separate, dependency-free lane for invented RFC 5545/5546-style `VEVENT` payloads. It is not wired into the social-invite pipeline or web demo, does not perform sender authentication, and does not claim full iCalendar/iTIP coverage. It accepts only explicit `UID`, `DTSTART` (UTC `Z` or a `TZID` from `appointment_leads/timezones.py`, rejecting ambiguous/skipped DST times), `SEQUENCE`, `STATUS`, `ORGANIZER`, `ATTENDEE` `PARTSTAT`, and `METHOD` `REQUEST`/`CANCEL`/`REPLY`. Inbound `REQUEST` payloads stay `tentative` even when claiming `STATUS:CONFIRMED` or `PARTSTAT=ACCEPTED`; only a trusted synthetic `mine=True` `METHOD:REPLY` matching `owner_email` and the exact known `UID` + `SEQUENCE` can confirm. Stale replies are ignored, unknown or future revisions and conflicting duplicate `ATTENDEE`/`PARTSTAT` or `UID`+`SEQUENCE` payloads go to `review_needed` with times withheld, and conservative input/component limits cap payload size, lines, properties, sequence length, and events per turn.
+
 ## Production integration notes
 
 | Source | How to receive | Notes |
