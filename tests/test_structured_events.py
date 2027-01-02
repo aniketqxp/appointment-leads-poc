@@ -1,6 +1,6 @@
-"""Focused tests for the bounded deterministic RFC 5545-style VEVENT lane.
+"""Focused tests for the bounded deterministic RFC 5545/5546-style VEVENT lane.
 
-All fixtures are invented (@example.com, synthetic UIDs). No real accounts or external calls.
+All fixtures are invented (@example.com, synthetic UIDs). No real accounts, sender auth, or external calls.
 """
 import os
 import sys
@@ -12,6 +12,9 @@ sys.path.insert(0, ROOT)
 from appointment_leads.events import (  # noqa: E402
     CANCELLED,
     CONFIRMED,
+    MAX_EVENTS_PER_TURN,
+    MAX_INPUT_BYTES,
+    MAX_LINES,
     REVIEW,
     TENTATIVE,
     StructuredTurn,
@@ -22,7 +25,7 @@ OWNER = "owner@example.com"
 
 
 def ical(body: str, method: str = "REQUEST") -> str:
-    header = f"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Test//EN\r\n"
+    header = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Test//EN\r\n"
     if method:
         header += f"METHOD:{method}\r\n"
     return header + body.strip() + "\r\nEND:VCALENDAR\r\n"
@@ -69,7 +72,8 @@ class StructuredEventLaneTest(unittest.TestCase):
             "SEQUENCE:0\r\n"
             "DTSTART;TZID=America/Toronto:20270205T103000\r\n"
             "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
-            "END:VEVENT"
+            "END:VEVENT",
+            method="REPLY",
         )
         events = structured_events(
             [StructuredTurn(inv, msg_id="m1"), StructuredTurn(reply_yes, msg_id="m2", mine=True)],
@@ -87,7 +91,8 @@ class StructuredEventLaneTest(unittest.TestCase):
             "SEQUENCE:0\r\n"
             "DTSTART;TZID=America/Toronto:20270205T120000\r\n"
             "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
-            "END:VEVENT"
+            "END:VEVENT",
+            method="REPLY",
         )
         conflict = structured_events(
             [StructuredTurn(inv, msg_id="m1"), StructuredTurn(reply_conflict, msg_id="m2", mine=True)],
@@ -101,7 +106,8 @@ class StructuredEventLaneTest(unittest.TestCase):
             "UID:inv-002@example.com\r\n"
             "SEQUENCE:0\r\n"
             "ATTENDEE;PARTSTAT=DECLINED:mailto:owner@example.com\r\n"
-            "END:VEVENT"
+            "END:VEVENT",
+            method="REPLY",
         )
         declined = structured_events(
             [StructuredTurn(inv, msg_id="m1"), StructuredTurn(reply_decline, msg_id="m2", mine=True)],
@@ -109,6 +115,81 @@ class StructuredEventLaneTest(unittest.TestCase):
             owner_email=OWNER,
         )[0]
         self.assertEqual((declined.state, declined.acknowledged), (REVIEW, False))
+
+    def test_reply_requires_trusted_mine_method_reply_and_exact_revision(self):
+        inv = ical(
+            "BEGIN:VEVENT\r\n"
+            "UID:rev-001@example.com\r\n"
+            "SEQUENCE:1\r\n"
+            "DTSTART;TZID=America/Toronto:20270205T103000\r\n"
+            "END:VEVENT"
+        )
+        # METHOD:REQUEST claiming PARTSTAT=ACCEPTED must NOT approve even if mine=True.
+        req_with_partstat = ical(
+            "BEGIN:VEVENT\r\n"
+            "UID:rev-001@example.com\r\n"
+            "SEQUENCE:1\r\n"
+            "DTSTART;TZID=America/Toronto:20270205T103000\r\n"
+            "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
+            "END:VEVENT",
+            method="REQUEST",
+        )
+        not_reply = structured_events(
+            [StructuredTurn(inv, "m1"), StructuredTurn(req_with_partstat, "m2", mine=True)],
+            owner_email=OWNER,
+        )[0]
+        self.assertFalse(not_reply.acknowledged)
+        self.assertNotEqual(not_reply.state, CONFIRMED)
+
+        # Inbound METHOD:REPLY (mine=False) must NOT confirm.
+        reply_accept = ical(
+            "BEGIN:VEVENT\r\n"
+            "UID:rev-001@example.com\r\n"
+            "SEQUENCE:1\r\n"
+            "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
+            "END:VEVENT",
+            method="REPLY",
+        )
+        inbound_reply = structured_events(
+            [StructuredTurn(inv, "m1"), StructuredTurn(reply_accept, "m2", mine=False)],
+            owner_email=OWNER,
+        )[0]
+        self.assertEqual((inbound_reply.state, inbound_reply.acknowledged), (REVIEW, False))
+
+        # Unknown UID on METHOD:REPLY -> review_needed.
+        unknown = structured_events([StructuredTurn(reply_accept, "m1", mine=True)], owner_email=OWNER)
+        self.assertEqual(len(unknown), 1)
+        self.assertEqual((unknown[0].state, unknown[0].acknowledged, unknown[0].day, unknown[0].hour), (REVIEW, False, None, None))
+
+        # Stale REPLY SEQUENCE:0 after invite SEQUENCE:1 is ignored.
+        stale_reply = ical(
+            "BEGIN:VEVENT\r\n"
+            "UID:rev-001@example.com\r\n"
+            "SEQUENCE:0\r\n"
+            "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
+            "END:VEVENT",
+            method="REPLY",
+        )
+        after_stale = structured_events(
+            [StructuredTurn(inv, "m1"), StructuredTurn(stale_reply, "m2", mine=True)],
+            owner_email=OWNER,
+        )[0]
+        self.assertEqual((after_stale.state, after_stale.acknowledged, after_stale.hour), (TENTATIVE, False, 10.5))
+
+        # Future REPLY SEQUENCE:2 after invite SEQUENCE:1 -> review_needed, time withheld.
+        future_reply = ical(
+            "BEGIN:VEVENT\r\n"
+            "UID:rev-001@example.com\r\n"
+            "SEQUENCE:2\r\n"
+            "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
+            "END:VEVENT",
+            method="REPLY",
+        )
+        after_future = structured_events(
+            [StructuredTurn(inv, "m1"), StructuredTurn(future_reply, "m2", mine=True)],
+            owner_email=OWNER,
+        )[0]
+        self.assertEqual((after_future.state, after_future.acknowledged, after_future.day, after_future.hour), (REVIEW, False, None, None))
 
     def test_update_and_cancel_by_uid(self):
         orig = ical(
@@ -124,7 +205,8 @@ class StructuredEventLaneTest(unittest.TestCase):
             "UID:inv-003@example.com\r\n"
             "SEQUENCE:0\r\n"
             "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
-            "END:VEVENT"
+            "END:VEVENT",
+            method="REPLY",
         )
         update = ical(
             "BEGIN:VEVENT\r\n"
@@ -213,7 +295,8 @@ class StructuredEventLaneTest(unittest.TestCase):
             "UID:dup-001@example.com\r\n"
             "SEQUENCE:1\r\n"
             "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
-            "END:VEVENT"
+            "END:VEVENT",
+            method="REPLY",
         )
         # Idempotent resend preserves confirmed state and does not duplicate.
         idem = structured_events(
@@ -276,11 +359,19 @@ class StructuredEventLaneTest(unittest.TestCase):
         self.assertEqual(len(events), 1)
         self.assertEqual((events[0].state, events[0].acknowledged, events[0].evidence), (TENTATIVE, False, ["m1"]))
 
-    def test_malformed_envelope_and_unsupported_fields_fail_conservatively(self):
+    def test_malformed_edge_cases_and_limits(self):
         bad_cases = {
             "missing_uid": "DTSTART:20270210T150000Z",
             "rrule": "UID:r-1@example.com\r\nDTSTART:20270210T150000Z\r\nRRULE:FREQ=WEEKLY",
             "dup_dtstart": "UID:d-1@example.com\r\nDTSTART:20270210T150000Z\r\nDTSTART:20270210T160000Z",
+            "huge_sequence": "UID:s-1@example.com\r\nSEQUENCE:" + ("9" * 5000) + "\r\nDTSTART:20270210T150000Z",
+            "conflicting_attendee": (
+                "UID:a-1@example.com\r\n"
+                "SEQUENCE:0\r\n"
+                "DTSTART:20270210T150000Z\r\n"
+                "ATTENDEE;PARTSTAT=ACCEPTED:mailto:owner@example.com\r\n"
+                "ATTENDEE;PARTSTAT=DECLINED:mailto:owner@example.com"
+            ),
         }
         for label, fields in bad_cases.items():
             with self.subTest(label=label):
@@ -288,6 +379,26 @@ class StructuredEventLaneTest(unittest.TestCase):
                 events = structured_events([StructuredTurn(raw, msg_id=label)], owner_email=OWNER)
                 self.assertEqual(len(events), 1)
                 self.assertEqual((events[0].state, events[0].day, events[0].hour), (REVIEW, None, None))
+
+        # Oversized byte payload returns REVIEW instead of parsing unbounded input.
+        oversized = "X" * (MAX_INPUT_BYTES + 1)
+        ov_ev = structured_events([StructuredTurn(oversized, msg_id="ov")], owner_email=OWNER)
+        self.assertEqual([(e.state, e.day, e.hour) for e in ov_ev], [(REVIEW, None, None)])
+
+        # Excessive logical line count returns REVIEW.
+        too_many_lines = "\r\n".join(["NOTE:x"] * (MAX_LINES + 1))
+        ln_ev = structured_events([StructuredTurn(too_many_lines, msg_id="ln")], owner_email=OWNER)
+        self.assertEqual([(e.state, e.day, e.hour) for e in ln_ev], [(REVIEW, None, None)])
+
+        # Excessive VEVENT count caps parsing and emits REVIEW.
+        blocks = "\r\n".join(
+            f"BEGIN:VEVENT\r\nUID:e-{i}@example.com\r\nDTSTART:20270210T150000Z\r\nEND:VEVENT"
+            for i in range(MAX_EVENTS_PER_TURN + 2)
+        )
+        many_ev = structured_events([StructuredTurn(ical(blocks), msg_id="many")], owner_email=OWNER)
+        self.assertEqual(many_ev[-1].state, REVIEW)
+        self.assertIsNone(many_ev[-1].day)
+        self.assertLessEqual(len(many_ev), MAX_EVENTS_PER_TURN + 1)
 
 
 if __name__ == "__main__":

@@ -219,17 +219,23 @@ def candidates(turns: list[Turn], tz_name: str = "America/Toronto") -> list[Even
 
 
 # ---------------------------------------------------------------------------
-# Bounded deterministic structured lane (invented RFC 5545-style VEVENT only)
+# Bounded deterministic structured lane (invented RFC 5545/5546-style VEVENT)
 # ---------------------------------------------------------------------------
 # Not wired into the social-invite pipeline or web demo. Supports only explicit
 # valid fields (UID, DTSTART in UTC or a supported IANA TZID, METHOD REQUEST /
-# CANCEL, SEQUENCE, STATUS, ORGANIZER, ATTENDEE PARTSTAT). Does not claim full
-# RFC 5545 coverage and never infers dates or confirmation from free text.
+# CANCEL / REPLY, SEQUENCE, STATUS, ORGANIZER, ATTENDEE PARTSTAT). Does not
+# claim full RFC 5545/5546 coverage or sender authentication, and never infers
+# dates or confirmation from free text.
 
 SUPPORTED_TZIDS = frozenset(TZ_NAMES.values()) | {"UTC"}
 _SINGLE_PROPS = frozenset({"UID", "DTSTART", "SEQUENCE", "STATUS", "ORGANIZER", "SUMMARY"})
-_SUPPORTED_METHODS = frozenset({"REQUEST", "CANCEL"})
+_SUPPORTED_METHODS = frozenset({"REQUEST", "CANCEL", "REPLY"})
 _SUPPORTED_STATUSES = frozenset({"TENTATIVE", "CONFIRMED", "CANCELLED"})
+MAX_INPUT_BYTES = 64 * 1024
+MAX_LINES = 500
+MAX_EVENTS_PER_TURN = 20
+MAX_PROPS_PER_EVENT = 100
+MAX_SEQUENCE_DIGITS = 9
 _RE_IC_UTC = re.compile(r"^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$")
 _RE_IC_LOCAL = re.compile(r"^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})$")
 _RE_IC_DATE = re.compile(r"^(\d{4})(\d{2})(\d{2})$")
@@ -368,9 +374,13 @@ def _parse_dtstart(params: dict[str, str], value: str) -> tuple[Optional[datetim
     return dt0.astimezone(timezone.utc), None
 
 
-def _parse_vevent_blocks(text: str) -> list[_ParsedVEvent]:
+def _parse_vevent_blocks(text: str) -> tuple[list[_ParsedVEvent], Optional[str]]:
     """Extract VEVENT blocks only; ignore unrelated prose and VALARM subcomponents."""
+    if len(text.encode("utf-8")) > MAX_INPUT_BYTES:
+        return [], "input exceeds maximum size"
     lines = _unfold_ical_lines(text)
+    if len(lines) > MAX_LINES:
+        return [], "input exceeds maximum line count"
     parsed: list[_ParsedVEvent] = []
     cal_method = ""
     in_cal = False
@@ -391,7 +401,7 @@ def _parse_vevent_blocks(text: str) -> list[_ParsedVEvent]:
                 ev.uid = value.strip()
             elif name == "SEQUENCE":
                 raw_seq = value.strip()
-                if not re.fullmatch(r"\d+", raw_seq):
+                if not re.fullmatch(r"\d+", raw_seq) or len(raw_seq) > MAX_SEQUENCE_DIGITS:
                     ev.issue = ev.issue or "invalid SEQUENCE"
                 else:
                     ev.sequence = int(raw_seq)
@@ -407,7 +417,11 @@ def _parse_vevent_blocks(text: str) -> list[_ParsedVEvent]:
                 addr = _strip_mailto(value).lower()
                 partstat = params.get("PARTSTAT", "").strip().upper()
                 if addr:
-                    ev.attendees[addr] = partstat
+                    prev = ev.attendees.get(addr)
+                    if prev is not None and prev != partstat:
+                        ev.issue = ev.issue or f"conflicting duplicate ATTENDEE PARTSTAT for {addr}"
+                    else:
+                        ev.attendees[addr] = partstat
             elif name == "DTSTART":
                 dt_params, dt_value = params, value
                 ev.raw_dtstart = value.strip()
@@ -418,13 +432,14 @@ def _parse_vevent_blocks(text: str) -> list[_ParsedVEvent]:
         if not ev.uid:
             ev.issue = ev.issue or "missing UID"
         is_cancel = ev.method == "CANCEL" or ev.status == "CANCELLED"
+        is_reply = ev.method == "REPLY"
         if dt_value is not None:
             dt_utc, dt_err = _parse_dtstart(dt_params or {}, dt_value)
             if dt_err:
                 ev.issue = ev.issue or dt_err
             else:
                 ev.start_utc = dt_utc
-        elif not is_cancel:
+        elif not is_cancel and not is_reply:
             ev.issue = ev.issue or "missing DTSTART"
         parsed.append(ev)
 
@@ -452,6 +467,8 @@ def _parse_vevent_blocks(text: str) -> list[_ParsedVEvent]:
                 finalize_event(unclosed=False)
                 in_event = False
                 cur_props = []
+                if len(parsed) >= MAX_EVENTS_PER_TURN:
+                    return parsed, "input exceeds maximum VEVENT count"
             elif in_event and ignore_depth > 0:
                 ignore_depth -= 1
             elif val_up == "VCALENDAR" and in_cal:
@@ -459,6 +476,8 @@ def _parse_vevent_blocks(text: str) -> list[_ParsedVEvent]:
                     finalize_event(unclosed=True)
                     in_event = False
                     cur_props = []
+                    if len(parsed) >= MAX_EVENTS_PER_TURN:
+                        return parsed, "input exceeds maximum VEVENT count"
                 in_cal = False
                 cal_method = ""
             continue
@@ -470,11 +489,14 @@ def _parse_vevent_blocks(text: str) -> list[_ParsedVEvent]:
                     cur_issue = cur_issue or f"duplicate {name} property"
                 else:
                     seen_single.add(name)
-            cur_props.append((name, params, value))
+            if len(cur_props) >= MAX_PROPS_PER_EVENT:
+                cur_issue = cur_issue or "VEVENT exceeds maximum property count"
+            else:
+                cur_props.append((name, params, value))
 
     if in_event:
         finalize_event(unclosed=True)
-    return parsed
+    return parsed, None
 
 
 def _utc_to_day_hour(dt_utc: Optional[datetime], tz: ZoneInfo) -> tuple[Optional[date], Optional[float]]:
@@ -507,13 +529,29 @@ def structured_events(
     by_uid: dict[str, _UIDState] = {}
 
     for t in turns:
-        for ve in _parse_vevent_blocks(t.text):
+        parsed_events, limit_err = _parse_vevent_blocks(t.text)
+        if limit_err:
+            events.append(
+                Event(
+                    thread="",
+                    who=t.who,
+                    state=REVIEW,
+                    action="create",
+                    day=None,
+                    hour=None,
+                    reason=limit_err,
+                    evidence=[t.msg_id] if t.msg_id else [],
+                )
+            )
+            continue
+        for ve in parsed_events:
             seq = ve.sequence if ve.sequence is not None else 0
             is_cancel = ve.method == "CANCEL" or ve.status == "CANCELLED"
+            is_reply = ve.method == "REPLY"
             owner_partstat = ve.attendees.get(owner_key) if owner_key else None
             who = ve.who or t.who
             day, hour = (None, None) if ve.issue else _utc_to_day_hour(ve.start_utc, tz)
-            sig = (ve.method, ve.status, ve.start_utc, ve.issue, t.mine, owner_partstat if t.mine else None)
+            sig = (ve.method, ve.status, ve.start_utc, ve.issue, t.mine, owner_partstat if is_reply else None)
 
             if not ve.uid:
                 ev = Event(
@@ -533,30 +571,66 @@ def structured_events(
 
             existing = by_uid.get(ve.uid)
 
-            # Explicit owner reply turn (does not overwrite event details unless cancelling/declining).
-            if t.mine and owner_key and owner_partstat:
-                if existing is None:
-                    ev = Event(
-                        thread=ve.uid,
-                        who=who,
-                        state=REVIEW,
-                        action="cancel" if is_cancel else "create",
-                        day=None,
-                        hour=None,
-                        reason="owner reply without prior invite UID",
-                        evidence=[t.msg_id] if t.msg_id else [],
-                        uid=ve.uid,
-                        sequence=ve.sequence,
-                    )
-                    events.append(ev)
-                    by_uid[ve.uid] = _UIDState(ev, seq, ve.start_utc, is_cancel, sig)
+            # Bounded RFC 5546 §3.2.3 METHOD:REPLY handling.
+            # Only trusted synthetic mine=True + matching owner_email ATTENDEE may confirm.
+            # Inbound REPLY or METHOD:REQUEST claiming PARTSTAT is never treated as approval.
+            if is_reply:
+                if existing is not None and seq < existing.sequence:
                     continue
-                if seq < existing.sequence:
+                if not t.mine or not owner_key or not owner_partstat:
+                    reason = (
+                        ve.issue
+                        or ("inbound REPLY is not trusted as owner approval" if not t.mine
+                            else "REPLY missing matching owner ATTENDEE PARTSTAT")
+                    )
+                    if existing is None:
+                        events.append(
+                            Event(
+                                thread=ve.uid,
+                                who=who,
+                                state=REVIEW,
+                                action="create",
+                                day=None,
+                                hour=None,
+                                reason=reason,
+                                evidence=[t.msg_id] if t.msg_id else [],
+                                acknowledged=False,
+                                uid=ve.uid,
+                                sequence=ve.sequence,
+                            )
+                        )
+                    else:
+                        ev = existing.event
+                        if t.msg_id and t.msg_id not in ev.evidence:
+                            ev.evidence.append(t.msg_id)
+                        ev.state, ev.day, ev.hour, ev.acknowledged, ev.reason = REVIEW, None, None, False, reason
+                    continue
+                if existing is None:
+                    events.append(
+                        Event(
+                            thread=ve.uid,
+                            who=who,
+                            state=REVIEW,
+                            action="create",
+                            day=None,
+                            hour=None,
+                            reason=ve.issue or "owner reply without prior invite UID",
+                            evidence=[t.msg_id] if t.msg_id else [],
+                            acknowledged=False,
+                            uid=ve.uid,
+                            sequence=ve.sequence,
+                        )
+                    )
                     continue
                 ev = existing.event
                 if t.msg_id and t.msg_id not in ev.evidence:
                     ev.evidence.append(t.msg_id)
-                if ve.issue and not is_cancel and not (ve.issue == "missing DTSTART" and existing.start_utc is not None):
+                if seq > existing.sequence:
+                    ev.state, ev.day, ev.hour, ev.acknowledged, ev.reason = (
+                        REVIEW, None, None, False, "reply SEQUENCE ahead of known invite"
+                    )
+                    continue
+                if ve.issue:
                     ev.state, ev.day, ev.hour, ev.acknowledged, ev.reason = REVIEW, None, None, False, ve.issue
                 elif owner_partstat == "ACCEPTED":
                     if existing.cancelled or is_cancel:
@@ -573,8 +647,10 @@ def structured_events(
                     ev.state, ev.acknowledged, ev.reason = REVIEW, False, "owner declined"
                 elif owner_partstat == "TENTATIVE":
                     ev.state, ev.acknowledged, ev.reason = TENTATIVE, False, "owner replied tentative"
-                else:
+                elif owner_partstat == "NEEDS-ACTION":
                     ev.state, ev.acknowledged, ev.reason = TENTATIVE, False, "owner needs action"
+                else:
+                    ev.state, ev.acknowledged, ev.reason = REVIEW, False, f"unsupported ATTENDEE PARTSTAT: {owner_partstat}"
                 continue
 
             if existing is not None:
