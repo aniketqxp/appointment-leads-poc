@@ -1,0 +1,938 @@
+{
+  "meta": {
+    "title": "Structured VEVENT workflow (synthetic staged candidate)",
+    "tz_name": "America/Toronto",
+    "owner_email": "sam@example.com",
+    "synthetic_only": true,
+    "trust_note": "mine=true is a fixture flag standing in for an owner-originated reply; it is not cryptographic sender authentication (no DKIM, S/MIME, or OAuth).",
+    "engine": "appointment_leads.events.structured_events",
+    "turn_count": 13,
+    "final_event_count": 5
+  },
+  "turns": [
+    {
+      "step": 1,
+      "msg_id": "m01",
+      "at": "Mon 8:40 AM",
+      "who": "Nora Vance",
+      "mine": false,
+      "label": "Free-text message (no VEVENT)",
+      "note": "Ambiguous prose outside BEGIN:VEVENT. The structured lane ignores free text and produces no event.",
+      "text": "Hey Sam, are we still on for physio next Thursday at 8? Reply YES to confirm!",
+      "method": null,
+      "uid": null,
+      "sequence": null,
+      "summary": null
+    },
+    {
+      "step": 2,
+      "msg_id": "m02",
+      "at": "Mon 9:15 AM",
+      "who": "Tinderfern Dental",
+      "mine": false,
+      "label": "Inbound REQUEST (SEQ 0)",
+      "note": "Inbound VEVENT claims STATUS:CONFIRMED and PARTSTAT=ACCEPTED, but an inbound REQUEST stays tentative until an owner reply arrives.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:dental-001@example.com\r\nSEQUENCE:0\r\nDTSTART:20270209T190000Z\r\nSTATUS:CONFIRMED\r\nORGANIZER;CN=Tinderfern Dental:mailto:desk@example.com\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:sam@example.com\r\nSUMMARY:Dental checkup\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "dental-001@example.com",
+      "sequence": "0",
+      "summary": "Dental checkup"
+    },
+    {
+      "step": 3,
+      "msg_id": "m03",
+      "at": "Mon 9:22 AM",
+      "who": "Sam (fixture mine=true)",
+      "mine": true,
+      "label": "Trusted fixture REPLY (SEQ 0)",
+      "note": "Synthetic owner reply (mine=true) with matching owner_email PARTSTAT=ACCEPTED and matching UID + SEQUENCE moves dental-001 to confirmed.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REPLY\r\nBEGIN:VEVENT\r\nUID:dental-001@example.com\r\nSEQUENCE:0\r\nDTSTART:20270209T190000Z\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:sam@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REPLY",
+      "uid": "dental-001@example.com",
+      "sequence": "0",
+      "summary": null
+    },
+    {
+      "step": 4,
+      "msg_id": "m04",
+      "at": "Mon 11:05 AM",
+      "who": "Tinderfern Dental",
+      "mine": false,
+      "label": "Newer update REQUEST (SEQ 1)",
+      "note": "Higher SEQUENCE (1 > 0) reschedules dental-001 to Wed Feb 10 at 3:30 PM and resets acknowledged to false (tentative).",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:dental-001@example.com\r\nSEQUENCE:1\r\nDTSTART;TZID=America/Toronto:20270210T153000\r\nORGANIZER;CN=Tinderfern Dental:mailto:desk@example.com\r\nSUMMARY:Dental checkup\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "dental-001@example.com",
+      "sequence": "1",
+      "summary": "Dental checkup"
+    },
+    {
+      "step": 5,
+      "msg_id": "m05",
+      "at": "Mon 11:18 AM",
+      "who": "Tinderfern Dental",
+      "mine": false,
+      "label": "Stale REQUEST control (SEQ 0)",
+      "note": "Out-of-order SEQUENCE:0 replay arrives after SEQUENCE:1. Ignored completely; state, time, and evidence do not change.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:dental-001@example.com\r\nSEQUENCE:0\r\nDTSTART:20270209T190000Z\r\nORGANIZER;CN=Tinderfern Dental:mailto:desk@example.com\r\nSUMMARY:Dental checkup\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "dental-001@example.com",
+      "sequence": "0",
+      "summary": "Dental checkup"
+    },
+    {
+      "step": 6,
+      "msg_id": "m06",
+      "at": "Mon 1:10 PM",
+      "who": "Bramblet Tutoring",
+      "mine": false,
+      "label": "Inbound REQUEST (SEQ 0)",
+      "note": "New UID tutor-002 with explicit TZID=America/Toronto enters as tentative.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:tutor-002@example.com\r\nSEQUENCE:0\r\nDTSTART;TZID=America/Toronto:20270211T100000\r\nORGANIZER;CN=Bramblet Tutoring:mailto:tutoring@example.com\r\nSUMMARY:Math tutoring\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "tutor-002@example.com",
+      "sequence": "0",
+      "summary": "Math tutoring"
+    },
+    {
+      "step": 7,
+      "msg_id": "m07",
+      "at": "Mon 1:24 PM",
+      "who": "Sam (fixture mine=true)",
+      "mine": true,
+      "label": "Trusted fixture REPLY (SEQ 0)",
+      "note": "Synthetic owner reply (mine=true) confirms tutor-002 for Thu Feb 11 at 10:00 AM.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REPLY\r\nBEGIN:VEVENT\r\nUID:tutor-002@example.com\r\nSEQUENCE:0\r\nDTSTART;TZID=America/Toronto:20270211T100000\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:sam@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REPLY",
+      "uid": "tutor-002@example.com",
+      "sequence": "0",
+      "summary": null
+    },
+    {
+      "step": 8,
+      "msg_id": "m08",
+      "at": "Mon 2:00 PM",
+      "who": "Quibble Physio",
+      "mine": false,
+      "label": "Inbound REQUEST (SEQ 0)",
+      "note": "New UID physio-003 enters as tentative for Fri Feb 12 at 11:00 AM.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:physio-003@example.com\r\nSEQUENCE:0\r\nDTSTART;TZID=America/Toronto:20270212T110000\r\nORGANIZER;CN=Quibble Physio:mailto:clinic@example.com\r\nSUMMARY:Physio follow-up\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "physio-003@example.com",
+      "sequence": "0",
+      "summary": "Physio follow-up"
+    },
+    {
+      "step": 9,
+      "msg_id": "m09",
+      "at": "Mon 2:45 PM",
+      "who": "Quibble Physio",
+      "mine": false,
+      "label": "CANCEL (SEQ 1)",
+      "note": "METHOD:CANCEL with higher SEQUENCE (1) marks physio-003 cancelled by UID.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:CANCEL\r\nBEGIN:VEVENT\r\nUID:physio-003@example.com\r\nSEQUENCE:1\r\nDTSTART;TZID=America/Toronto:20270212T110000\r\nSTATUS:CANCELLED\r\nORGANIZER;CN=Quibble Physio:mailto:clinic@example.com\r\nSUMMARY:Physio follow-up\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "CANCEL",
+      "uid": "physio-003@example.com",
+      "sequence": "1",
+      "summary": "Physio follow-up"
+    },
+    {
+      "step": 10,
+      "msg_id": "m10",
+      "at": "Mon 3:15 PM",
+      "who": "Wrenfield Eye Care",
+      "mine": false,
+      "label": "Inbound REQUEST (SEQ 0)",
+      "note": "New UID optom-004 enters as tentative for Fri Feb 12 at 1:00 PM.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:optom-004@example.com\r\nSEQUENCE:0\r\nDTSTART;TZID=America/Toronto:20270212T130000\r\nORGANIZER;CN=Wrenfield Eye Care:mailto:bookings@example.com\r\nSUMMARY:Eye exam\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "optom-004@example.com",
+      "sequence": "0",
+      "summary": "Eye exam"
+    },
+    {
+      "step": 11,
+      "msg_id": "m11",
+      "at": "Mon 3:30 PM",
+      "who": "Wrenfield Eye Care",
+      "mine": false,
+      "label": "Conflicting duplicate control (SEQ 0)",
+      "note": "Same UID and same SEQUENCE:0 with a different DTSTART (4:00 PM vs 1:00 PM). Moves to review_needed and withholds the time.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:optom-004@example.com\r\nSEQUENCE:0\r\nDTSTART;TZID=America/Toronto:20270212T160000\r\nORGANIZER;CN=Wrenfield Eye Care:mailto:bookings@example.com\r\nSUMMARY:Eye exam\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "optom-004@example.com",
+      "sequence": "0",
+      "summary": "Eye exam"
+    },
+    {
+      "step": 12,
+      "msg_id": "m12",
+      "at": "Mon 4:00 PM",
+      "who": "Snout & Sprocket Vet",
+      "mine": false,
+      "label": "Inbound REQUEST (SEQ 0)",
+      "note": "New UID vet-005 enters as tentative for Sat Feb 13 at 9:30 AM.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:vet-005@example.com\r\nSEQUENCE:0\r\nDTSTART;TZID=America/Toronto:20270213T093000\r\nORGANIZER;CN=Snout & Sprocket Vet:mailto:care@example.com\r\nSUMMARY:Biscuit checkup\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REQUEST",
+      "uid": "vet-005@example.com",
+      "sequence": "0",
+      "summary": "Biscuit checkup"
+    },
+    {
+      "step": 13,
+      "msg_id": "m13",
+      "at": "Mon 4:12 PM",
+      "who": "Snout & Sprocket Vet",
+      "mine": false,
+      "label": "Untrusted inbound REPLY control (mine=false)",
+      "note": "Inbound METHOD:REPLY with mine=false claims owner PARTSTAT=ACCEPTED. Rejected as untrusted: moves to review_needed with time withheld.",
+      "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Synthetic//StructuredCandidate//EN\r\nMETHOD:REPLY\r\nBEGIN:VEVENT\r\nUID:vet-005@example.com\r\nSEQUENCE:0\r\nDTSTART;TZID=America/Toronto:20270213T093000\r\nATTENDEE;PARTSTAT=ACCEPTED:mailto:sam@example.com\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "method": "REPLY",
+      "uid": "vet-005@example.com",
+      "sequence": "0",
+      "summary": null
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "msg_id": "m01",
+      "effect": "no_change",
+      "affected_uid": null,
+      "events": []
+    },
+    {
+      "step": 2,
+      "msg_id": "m02",
+      "effect": "created",
+      "affected_uid": "dental-001@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "create",
+          "day": "2027-02-09",
+          "hour": 14.0,
+          "start": "2027-02-09T14:00:00-05:00",
+          "reason": "inbound invite; owner has not accepted",
+          "evidence": [
+            "m02"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "msg_id": "m03",
+      "effect": "updated",
+      "affected_uid": "dental-001@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-09",
+          "hour": 14.0,
+          "start": "2027-02-09T14:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m02",
+            "m03"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "msg_id": "m04",
+      "effect": "updated",
+      "affected_uid": "dental-001@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "msg_id": "m05",
+      "effect": "no_change",
+      "affected_uid": "dental-001@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "msg_id": "m06",
+      "effect": "created",
+      "affected_uid": "tutor-002@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "tentative",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "inbound invite; owner has not accepted",
+          "evidence": [
+            "m06"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "msg_id": "m07",
+      "effect": "updated",
+      "affected_uid": "tutor-002@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m06",
+            "m07"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "msg_id": "m08",
+      "effect": "created",
+      "affected_uid": "physio-003@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m06",
+            "m07"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        },
+        {
+          "uid": "physio-003@example.com",
+          "thread": "physio-003@example.com",
+          "who": "Quibble Physio",
+          "state": "tentative",
+          "action": "create",
+          "day": "2027-02-12",
+          "hour": 11.0,
+          "start": "2027-02-12T11:00:00-05:00",
+          "reason": "inbound invite; owner has not accepted",
+          "evidence": [
+            "m08"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "msg_id": "m09",
+      "effect": "updated",
+      "affected_uid": "physio-003@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m06",
+            "m07"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        },
+        {
+          "uid": "physio-003@example.com",
+          "thread": "physio-003@example.com",
+          "who": "Quibble Physio",
+          "state": "cancelled",
+          "action": "cancel",
+          "day": "2027-02-12",
+          "hour": 11.0,
+          "start": "2027-02-12T11:00:00-05:00",
+          "reason": "cancelled by UID",
+          "evidence": [
+            "m08",
+            "m09"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "msg_id": "m10",
+      "effect": "created",
+      "affected_uid": "optom-004@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m06",
+            "m07"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        },
+        {
+          "uid": "physio-003@example.com",
+          "thread": "physio-003@example.com",
+          "who": "Quibble Physio",
+          "state": "cancelled",
+          "action": "cancel",
+          "day": "2027-02-12",
+          "hour": 11.0,
+          "start": "2027-02-12T11:00:00-05:00",
+          "reason": "cancelled by UID",
+          "evidence": [
+            "m08",
+            "m09"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "optom-004@example.com",
+          "thread": "optom-004@example.com",
+          "who": "Wrenfield Eye Care",
+          "state": "tentative",
+          "action": "create",
+          "day": "2027-02-12",
+          "hour": 13.0,
+          "start": "2027-02-12T13:00:00-05:00",
+          "reason": "inbound invite; owner has not accepted",
+          "evidence": [
+            "m10"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "msg_id": "m11",
+      "effect": "updated",
+      "affected_uid": "optom-004@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m06",
+            "m07"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        },
+        {
+          "uid": "physio-003@example.com",
+          "thread": "physio-003@example.com",
+          "who": "Quibble Physio",
+          "state": "cancelled",
+          "action": "cancel",
+          "day": "2027-02-12",
+          "hour": 11.0,
+          "start": "2027-02-12T11:00:00-05:00",
+          "reason": "cancelled by UID",
+          "evidence": [
+            "m08",
+            "m09"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "optom-004@example.com",
+          "thread": "optom-004@example.com",
+          "who": "Wrenfield Eye Care",
+          "state": "review_needed",
+          "action": "create",
+          "day": null,
+          "hour": null,
+          "start": null,
+          "reason": "conflicting duplicate UID with same SEQUENCE",
+          "evidence": [
+            "m10",
+            "m11"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "msg_id": "m12",
+      "effect": "created",
+      "affected_uid": "vet-005@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m06",
+            "m07"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        },
+        {
+          "uid": "physio-003@example.com",
+          "thread": "physio-003@example.com",
+          "who": "Quibble Physio",
+          "state": "cancelled",
+          "action": "cancel",
+          "day": "2027-02-12",
+          "hour": 11.0,
+          "start": "2027-02-12T11:00:00-05:00",
+          "reason": "cancelled by UID",
+          "evidence": [
+            "m08",
+            "m09"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "optom-004@example.com",
+          "thread": "optom-004@example.com",
+          "who": "Wrenfield Eye Care",
+          "state": "review_needed",
+          "action": "create",
+          "day": null,
+          "hour": null,
+          "start": null,
+          "reason": "conflicting duplicate UID with same SEQUENCE",
+          "evidence": [
+            "m10",
+            "m11"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        },
+        {
+          "uid": "vet-005@example.com",
+          "thread": "vet-005@example.com",
+          "who": "Snout & Sprocket Vet",
+          "state": "tentative",
+          "action": "create",
+          "day": "2027-02-13",
+          "hour": 9.5,
+          "start": "2027-02-13T09:30:00-05:00",
+          "reason": "inbound invite; owner has not accepted",
+          "evidence": [
+            "m12"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "msg_id": "m13",
+      "effect": "updated",
+      "affected_uid": "vet-005@example.com",
+      "events": [
+        {
+          "uid": "dental-001@example.com",
+          "thread": "dental-001@example.com",
+          "who": "Tinderfern Dental",
+          "state": "tentative",
+          "action": "reschedule",
+          "day": "2027-02-10",
+          "hour": 15.5,
+          "start": "2027-02-10T15:30:00-05:00",
+          "reason": "updated by UID; owner has not accepted",
+          "evidence": [
+            "m02",
+            "m03",
+            "m04"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "tutor-002@example.com",
+          "thread": "tutor-002@example.com",
+          "who": "Bramblet Tutoring",
+          "state": "confirmed",
+          "action": "create",
+          "day": "2027-02-11",
+          "hour": 10.0,
+          "start": "2027-02-11T10:00:00-05:00",
+          "reason": "owner accepted",
+          "evidence": [
+            "m06",
+            "m07"
+          ],
+          "acknowledged": true,
+          "sequence": 0
+        },
+        {
+          "uid": "physio-003@example.com",
+          "thread": "physio-003@example.com",
+          "who": "Quibble Physio",
+          "state": "cancelled",
+          "action": "cancel",
+          "day": "2027-02-12",
+          "hour": 11.0,
+          "start": "2027-02-12T11:00:00-05:00",
+          "reason": "cancelled by UID",
+          "evidence": [
+            "m08",
+            "m09"
+          ],
+          "acknowledged": false,
+          "sequence": 1
+        },
+        {
+          "uid": "optom-004@example.com",
+          "thread": "optom-004@example.com",
+          "who": "Wrenfield Eye Care",
+          "state": "review_needed",
+          "action": "create",
+          "day": null,
+          "hour": null,
+          "start": null,
+          "reason": "conflicting duplicate UID with same SEQUENCE",
+          "evidence": [
+            "m10",
+            "m11"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        },
+        {
+          "uid": "vet-005@example.com",
+          "thread": "vet-005@example.com",
+          "who": "Snout & Sprocket Vet",
+          "state": "review_needed",
+          "action": "create",
+          "day": null,
+          "hour": null,
+          "start": null,
+          "reason": "inbound REPLY is not trusted as owner approval",
+          "evidence": [
+            "m12",
+            "m13"
+          ],
+          "acknowledged": false,
+          "sequence": 0
+        }
+      ]
+    }
+  ],
+  "final_events": [
+    {
+      "uid": "dental-001@example.com",
+      "thread": "dental-001@example.com",
+      "who": "Tinderfern Dental",
+      "state": "tentative",
+      "action": "reschedule",
+      "day": "2027-02-10",
+      "hour": 15.5,
+      "start": "2027-02-10T15:30:00-05:00",
+      "reason": "updated by UID; owner has not accepted",
+      "evidence": [
+        "m02",
+        "m03",
+        "m04"
+      ],
+      "acknowledged": false,
+      "sequence": 1
+    },
+    {
+      "uid": "tutor-002@example.com",
+      "thread": "tutor-002@example.com",
+      "who": "Bramblet Tutoring",
+      "state": "confirmed",
+      "action": "create",
+      "day": "2027-02-11",
+      "hour": 10.0,
+      "start": "2027-02-11T10:00:00-05:00",
+      "reason": "owner accepted",
+      "evidence": [
+        "m06",
+        "m07"
+      ],
+      "acknowledged": true,
+      "sequence": 0
+    },
+    {
+      "uid": "physio-003@example.com",
+      "thread": "physio-003@example.com",
+      "who": "Quibble Physio",
+      "state": "cancelled",
+      "action": "cancel",
+      "day": "2027-02-12",
+      "hour": 11.0,
+      "start": "2027-02-12T11:00:00-05:00",
+      "reason": "cancelled by UID",
+      "evidence": [
+        "m08",
+        "m09"
+      ],
+      "acknowledged": false,
+      "sequence": 1
+    },
+    {
+      "uid": "optom-004@example.com",
+      "thread": "optom-004@example.com",
+      "who": "Wrenfield Eye Care",
+      "state": "review_needed",
+      "action": "create",
+      "day": null,
+      "hour": null,
+      "start": null,
+      "reason": "conflicting duplicate UID with same SEQUENCE",
+      "evidence": [
+        "m10",
+        "m11"
+      ],
+      "acknowledged": false,
+      "sequence": 0
+    },
+    {
+      "uid": "vet-005@example.com",
+      "thread": "vet-005@example.com",
+      "who": "Snout & Sprocket Vet",
+      "state": "review_needed",
+      "action": "create",
+      "day": null,
+      "hour": null,
+      "start": null,
+      "reason": "inbound REPLY is not trusted as owner approval",
+      "evidence": [
+        "m12",
+        "m13"
+      ],
+      "acknowledged": false,
+      "sequence": 0
+    }
+  ]
+}
