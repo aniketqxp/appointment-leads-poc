@@ -15,7 +15,8 @@ Reads made-up messages from seven channels and turns social invites into one Yes
 
 ## Decisions
 
-- 2026-12-31: The release candidate in `leads-demo/release-package` is not approved or published. See `leads-demo/RELEASE.md`.
+- 2026-12-31: The release candidate in `leads-demo/release-package` was recorded as not approved or published (see historical snapshot in `leads-demo/RELEASE.md` and staging record in `leads-demo/APPOINTMENTS-STAGED.md`).
+- 2027-01-02: Owner approved the public demo at https://appointments.aniketshinde.dev. Unauthenticated HTTP checks returned `200 OK` from Vercel and matched all three files in `leads-demo/release-package/` (commit `c3732f6cd5315345c29978d623706b89be2cbfc5`), the `leads-demo/RELEASE.md` manifest, and the SHA-1 UIDs in `leads-demo/APPOINTMENTS-STAGED.md` byte-for-byte. The Vercel project/deployment alias binding (`dpl_Tj1vrSdKaQ5G1M5Q8wBrWieb2JZc`) was not re-queried without credentials. Approval covers the synthetic replay only, not general appointment reading, the source repository, or a licence.
 - 2026-12-31: Do not tune on the `holdout` set and still call it frozen.
 - 2026-12-31: It is a demo of social invites, not a general appointment reader.
 
